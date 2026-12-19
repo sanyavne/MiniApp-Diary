@@ -1,0 +1,57 @@
+import { useLayoutEffect } from 'react'
+
+type Handler = () => void
+
+interface WebApp {
+  initData: string
+  themeParams: { bg_color?: string }
+  colorScheme: 'light' | 'dark'
+  ready(): void
+  isVersionAtLeast(version: string): boolean
+  onEvent(event: 'themeChanged', handler: Handler): void
+  offEvent(event: 'themeChanged', handler: Handler): void
+  BackButton: {
+    show(): void
+    hide(): void
+    onClick(handler: Handler): void
+    offClick(handler: Handler): void
+  }
+}
+
+declare global {
+  interface Window {
+    Telegram?: { WebApp?: WebApp }
+  }
+}
+
+// SDK может создать WebApp и в обычном браузере.
+const sdk = window.Telegram?.WebApp
+const app = sdk && (sdk.initData || sdk.themeParams.bg_color) ? sdk : undefined
+
+export function useTelegram(onBack: Handler | null) {
+  useLayoutEffect(() => {
+    if (!app) return
+    const updateTheme = () => {
+      document.documentElement.dataset.theme = app.colorScheme
+    }
+    updateTheme()
+    app.onEvent('themeChanged', updateTheme)
+    app.ready()
+    return () => app.offEvent('themeChanged', updateTheme)
+  }, [])
+
+  useLayoutEffect(() => {
+    if (!app?.isVersionAtLeast('6.1')) return
+    const button = app.BackButton
+    if (!onBack) {
+      button.hide()
+      return
+    }
+    button.onClick(onBack)
+    button.show()
+    return () => {
+      button.offClick(onBack)
+      button.hide()
+    }
+  }, [onBack])
+}
