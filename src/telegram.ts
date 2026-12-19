@@ -6,6 +6,9 @@ interface WebApp {
   initData: string
   themeParams: { bg_color?: string }
   colorScheme: 'light' | 'dark'
+  setHeaderColor(color: string): void
+  setBackgroundColor(color: string): void
+  HapticFeedback: { impactOccurred(style: 'light'): void }
   ready(): void
   isVersionAtLeast(version: string): boolean
   onEvent(event: 'themeChanged', handler: Handler): void
@@ -28,11 +31,21 @@ declare global {
 const sdk = window.Telegram?.WebApp
 const app = sdk && (sdk.initData || sdk.themeParams.bg_color) ? sdk : undefined
 
+export function tap() {
+  if (app?.isVersionAtLeast('6.1')) app.HapticFeedback.impactOccurred('light')
+}
+
 export function useTelegram(onBack: Handler | null) {
   useLayoutEffect(() => {
     if (!app) return
     const updateTheme = () => {
-      document.documentElement.dataset.theme = app.colorScheme
+      const root = document.documentElement
+      root.dataset.theme = app.colorScheme
+      if (!app.isVersionAtLeast('6.1')) return
+      const token = app.colorScheme === 'dark' ? '--navy' : '--cream'
+      const color = getComputedStyle(root).getPropertyValue(token).trim()
+      app.setBackgroundColor(color)
+      app.setHeaderColor(app.isVersionAtLeast('6.9') ? color : 'bg_color')
     }
     updateTheme()
     app.onEvent('themeChanged', updateTheme)

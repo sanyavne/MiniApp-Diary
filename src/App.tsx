@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { useTelegram } from './telegram'
+import { useCallback, useState } from 'react'
+import { tap, useTelegram } from './telegram'
 import { Icon } from './Icon'
 import portrait from '../design-refs/avatar.png'
 
@@ -38,7 +38,11 @@ function Header() {
 export function App() {
   const [index, setIndex] = useState<number | null>(null)
   const section = index === null ? null : sections[index]
-  const goBack = () => setIndex(null)
+  const navigate = useCallback((next: number | null) => {
+    tap()
+    setIndex(next)
+  }, [])
+  const goBack = useCallback(() => navigate(null), [navigate])
   useTelegram(section ? goBack : null)
 
   return (
@@ -59,7 +63,7 @@ export function App() {
           <nav aria-label="Разделы">
             <small className="label">/ разделы</small>
             {sections.map(({ title, icon, description }, i) => (
-              <button className="panel row" key={title} onClick={() => setIndex(i)}>
+              <button className="panel row" key={title} onClick={() => navigate(i)}>
                 <span className="icon"><Icon name={icon} /></span>
                 <span className="title">{title}<span className="description">{description}</span></span>
                 <small>0{i + 1}</small>
