@@ -112,3 +112,31 @@ article p { margin-top: 12px; }
   .icon { width: 34px; height: 38px; }
   .stats small { font-size: 9px; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  header { box-shadow: 0 0 44px -5px var(--glow); }
+  body, .panel, .icon, small, code, p, .description, svg, h1 span, button {
+    transition: color .28s, background-color .28s, border-color .25s, transform .12s;
+  }
+  main { animation: enter .24s ease-out; }
+  .row { animation: enter .26s ease-out backwards; }
+  .row:nth-of-type(2) { animation-delay: .045s; }
+  .row:nth-of-type(3) { animation-delay: .09s; }
+  .row:nth-of-type(4) { animation-delay: .135s; }
+  .row:nth-of-type(5) { animation-delay: .18s; }
+  .row:nth-of-type(6) { animation-delay: .225s; }
+  button:active { transform: scale(.975); }
+  code {
+    width: 12ch;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid var(--accent);
+    animation: type 1s .18s steps(12) backwards, cursor .65s 3 step-end forwards;
+  }
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes type { from { width: 0; } }
+@keyframes cursor { 50%, 100% { border-color: var(--clear); } }
