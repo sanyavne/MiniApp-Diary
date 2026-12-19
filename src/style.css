@@ -1,28 +1,4 @@
-:root {
-  color-scheme: light;
-  --background: #fafafa;
-  --foreground: #202124;
-  --surface: #e9ebee;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --background: #17181a;
-    --foreground: #f4f4f5;
-    --surface: #292b30;
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-:root[data-theme] body {
-  --background: var(--tg-theme-bg-color, Canvas);
-  --foreground: var(--tg-theme-text-color, CanvasText);
-  --surface: var(--tg-theme-secondary-bg-color, ButtonFace);
-}
+@import './palette.css';
 
 body {
   margin: 0;
@@ -38,6 +14,15 @@ main {
   padding-right: calc(1rem + max(env(safe-area-inset-right, 0px), var(--tg-safe-area-inset-right, 0px)) + var(--tg-content-safe-area-inset-right, 0px));
   padding-bottom: calc(1rem + max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)) + var(--tg-content-safe-area-inset-bottom, 0px));
   padding-left: calc(1rem + max(env(safe-area-inset-left, 0px), var(--tg-safe-area-inset-left, 0px)) + var(--tg-content-safe-area-inset-left, 0px));
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: url('./grain.svg');
+  opacity: .08;
 }
 
 nav {
