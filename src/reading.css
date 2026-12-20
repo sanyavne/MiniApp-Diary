@@ -37,9 +37,19 @@
   color: var(--reading-ink);
   font: var(--reading-size)/var(--reading-line) var(--reading-font);
   text-align: var(--reading-align);
+  -webkit-hyphens: none;
+  hyphens: none;
+  overflow-wrap: anywhere;
+}
+
+.reading :is(p, li) .breakable {
   -webkit-hyphens: var(--reading-hyphens);
   hyphens: var(--reading-hyphens);
-  overflow-wrap: anywhere;
+  hyphenate-limit-chars: 7 3 3;
+}
+
+@media (max-width: 479px) {
+  .reading { --reading-align: left; }
 }
 
 body:has(.reading)::after { content: none; }
