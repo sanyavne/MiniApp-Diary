@@ -5,7 +5,7 @@
 @import '@fontsource/literata/400-italic.css';
 @import '@fontsource/literata/700.css';
 
-:root:has(main[data-reader]) {
+:root:has([data-reader]) {
   --reading-bg: #f8f9fb;
   --reading-ink: #202630;
   --reading-accent: #a63e06;
