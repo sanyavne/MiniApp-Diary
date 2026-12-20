@@ -1,8 +1,11 @@
+import data from '../content/stats.json'
 import { About } from './About'
 import { useCallback, useState } from 'react'
 import { tap, useTelegram } from './telegram'
 import { Icon } from './Icon'
 import portrait from './assets/avatar.png'
+
+const stats: { value: number; label: string; note?: string }[] = data
 
 const sections = [
   { title: 'Кто я', icon: 'person', description: 'Об авторе дневника' },
@@ -29,11 +32,12 @@ function Header({ animate }: { animate: boolean }) {
           </p>
         </div>
       </header>
-      <div className="stats" aria-label="Пример статистики">
-        {['пробег, км', 'книги', 'публикации'].map(label => (
+      <div className="stats" role="group" aria-label="Статистика">
+        {stats.map(({ label, value, note }) => (
           <div className="panel" key={label}>
-            <strong>00</strong>
-            <small>/ {label}</small>
+            <small>{label}</small>
+            <strong>{value}</strong>
+            {note && <span>{note}</span>}
           </div>
         ))}
       </div>
@@ -69,7 +73,7 @@ export function App({ about }: { about: string }) {
         <>
           <Header animate={firstVisit} />
           <nav aria-label="Разделы">
-            <small className="label">/ разделы</small>
+            <small className="label">разделы</small>
             {sections.map(({ title, icon, description }, i) => (
               <button className="panel row" key={title} onClick={() => navigate(i)}>
                 <span className="icon"><Icon name={icon} /></span>
