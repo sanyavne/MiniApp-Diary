@@ -13,15 +13,20 @@ const sections = [
   { title: 'Случайный текст', icon: 'shuffle', description: 'Открыть наугад' },
 ] as const
 
-function Header() {
+const subtitle = 'О жизни после сорока'
+
+function Header({ animate }: { animate: boolean }) {
   return (
     <>
       <header className="panel">
         <img src={portrait} width="96" height="96" alt="Портрет автора" />
         <div>
-          <h1><span>&gt;_</span> дневник</h1>
-          <code>diary.open()</code>
-          <p>О жизни после сорока</p>
+          <h1>40+</h1>
+          <p className="subtitle">
+            {animate ? [...subtitle].map((letter, i) => (
+              <span key={i} style={{ animationDelay: `${180 + i * 55}ms` }}>{letter}</span>
+            )) : subtitle}
+          </p>
         </div>
       </header>
       <div className="stats" aria-label="Пример статистики">
@@ -38,9 +43,11 @@ function Header() {
 
 export function App({ about }: { about: string }) {
   const [index, setIndex] = useState<number | null>(null)
+  const [firstVisit, setFirstVisit] = useState(true)
   const section = index === null ? null : sections[index]
   const navigate = useCallback((next: number | null) => {
     tap()
+    setFirstVisit(false)
     setIndex(next)
   }, [])
   const goBack = useCallback(() => navigate(null), [navigate])
@@ -60,7 +67,7 @@ export function App({ about }: { about: string }) {
         </>
       ) : (
         <>
-          <Header />
+          <Header animate={firstVisit} />
           <nav aria-label="Разделы">
             <small className="label">/ разделы</small>
             {sections.map(({ title, icon, description }, i) => (
