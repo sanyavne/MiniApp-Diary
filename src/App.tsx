@@ -1,7 +1,8 @@
 import data from '../content/stats.json'
 import { ReadingPage } from './ReadingPage'
 import { useCallback, useState } from 'react'
-import { tap, useTelegram } from './telegram'
+import { useReaderSettings } from './readerSettings'
+import { tap, useAppTheme, useTelegram } from './telegram'
 import { Icon } from './Icon'
 import portrait from './assets/avatar.png'
 
@@ -56,15 +57,19 @@ export function App({ about }: { about: string }) {
   }, [])
   const goBack = useCallback(() => navigate(null), [navigate])
   const reading = section?.icon === 'person'
-  useTelegram(section ? goBack : null, reading)
+  const scheme = useAppTheme()
+  const { settings } = useReaderSettings()
+  const theme = settings.theme ?? scheme
+  const readerTheme = theme === 'paper' ? `paper-${scheme}` : theme
+  useTelegram(section ? goBack : null, scheme, reading ? readerTheme : undefined)
 
   return (
-    <main key={index ?? 'home'}>
+    <main key={index ?? 'home'} data-reader={reading ? readerTheme : undefined}>
       {section ? (
         <>
           <button className="back" onClick={goBack}>← К разделам</button>
           {reading ? (
-            <ReadingPage title={section.title} text={about} />
+            <ReadingPage title={section.title} text={about} settings={settings} />
           ) : (
             <article className="panel">
               <Icon name={section.icon} />

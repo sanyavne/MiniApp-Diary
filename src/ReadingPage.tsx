@@ -1,6 +1,7 @@
 import { useLayoutEffect, type ComponentProps } from 'react'
 import Markdown, { RuleType } from 'markdown-to-jsx/react'
 import { openInTelegram } from './telegram'
+import type { Preferences } from './readerSettings'
 import './reading.css'
 
 function ArticleLink({ href, children, title }: ComponentProps<'a'>) {
@@ -25,13 +26,13 @@ function readingText(text: string) {
   return words.map((part, i) => i % 2 === 0 ? part : <span className="breakable" key={i}>{part}</span>)
 }
 
-export function ReadingPage({ title, text }: { title: string; text: string }) {
+export function ReadingPage({ title, text, settings }: { title: string; text: string; settings: Preferences }) {
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
   return (
-    <article className="reading" lang="ru">
+    <article className="reading" lang="ru" data-font={settings.font} style={{ fontSize: settings.size }}>
       <h1>{title}</h1>
       <Markdown options={{
         forceBlock: true,

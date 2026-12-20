@@ -1,27 +1,42 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/400-italic.css';
+@import '@fontsource/inter/700.css';
 @import '@fontsource/literata/400.css';
 @import '@fontsource/literata/400-italic.css';
 @import '@fontsource/literata/700.css';
 
-:root {
-  --paper-day: #f7edc9;
-  --paper-night: #d9cba9;
+:root:has(main[data-reader]) {
+  --reading-bg: #f8f9fb;
+  --reading-ink: #202630;
+  --reading-accent: #a63e06;
+  --background: var(--reading-bg);
+  --foreground: var(--reading-ink);
+  --accent: var(--reading-accent);
+  --line: color-mix(in srgb, var(--reading-ink) 22%, transparent);
+  color-scheme: light;
+}
+
+:root:has([data-reader="dark"]) {
+  --reading-bg: #12171f;
+  --reading-ink: #bbc2cb;
+  --reading-accent: #f5a369;
+  color-scheme: dark;
+}
+
+:root:has([data-reader^="paper-"]) {
+  --reading-bg: #f7edc9;
   --reading-ink: var(--navy);
   --reading-accent: #672503;
 }
 
-:root:has(.reading) {
-  --reading-paper: light-dark(var(--paper-day), var(--paper-night));
-  --background: var(--reading-paper);
-  --foreground: var(--reading-ink);
-  --accent: var(--reading-accent);
-}
+:root:has([data-reader="paper-dark"]) { --reading-bg: #d9cba9; }
 
 .reading {
-  --reading-font: 'Literata', Georgia, serif;
-  --reading-size: clamp(1.0625rem, 4.8vw, 1.125rem);
-  --reading-line: 1.58;
-  --reading-indent: 1.5em;
-  --reading-align: justify;
+  --reading-font: 'Inter', sans-serif;
+  --reading-line: 1.65;
+  --reading-indent: 0;
+  --reading-gap: .9em;
+  --reading-align: left;
   --reading-hyphens: auto;
   --reading-title-size: 1.75em;
   --reading-heading-size: 1.25em;
@@ -35,11 +50,22 @@
   max-width: var(--reading-width);
   padding: 0;
   color: var(--reading-ink);
-  font: var(--reading-size)/var(--reading-line) var(--reading-font);
+  font-family: var(--reading-font);
+  font-weight: 400;
+  line-height: var(--reading-line);
+  text-shadow: none;
   text-align: var(--reading-align);
   -webkit-hyphens: none;
   hyphens: none;
   overflow-wrap: anywhere;
+}
+
+.reading[data-font="Literata"] {
+  --reading-font: 'Literata', Georgia, serif;
+  --reading-indent: 1.5em;
+  --reading-gap: 0;
+  --reading-line: 1.58;
+  --reading-align: justify;
 }
 
 .reading :is(p, li) .breakable {
@@ -49,7 +75,7 @@
 }
 
 @media (max-width: 479px) {
-  .reading { --reading-align: left; }
+  .reading[data-font] { --reading-align: left; }
 }
 
 body:has(.reading)::after { content: none; }
@@ -75,6 +101,8 @@ body:has(.reading)::after { content: none; }
   text-indent: var(--reading-indent);
 }
 
+.reading p + p { margin-top: var(--reading-gap); }
+
 .reading blockquote {
   border-inline-start: 2px solid var(--reading-accent);
   margin: var(--reading-quote-space) 0;
@@ -84,6 +112,6 @@ body:has(.reading)::after { content: none; }
 }
 
 .reading :is(blockquote, li) p { text-indent: 0; }
-.reading :is(ul, ol) { padding-inline-start: var(--reading-indent); }
+.reading :is(ul, ol) { padding-inline-start: 1.5em; }
 .reading li::marker, .reading a { color: var(--reading-accent); }
 .reading a { text-underline-offset: .2em; }
