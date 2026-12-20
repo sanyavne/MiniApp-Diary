@@ -1,4 +1,5 @@
 import data from '../content/stats.json'
+import { ReaderControls } from './ReaderControls'
 import { ReadingPage } from './ReadingPage'
 import { useCallback, useState } from 'react'
 import { useReaderSettings } from './readerSettings'
@@ -58,7 +59,7 @@ export function App({ about }: { about: string }) {
   const goBack = useCallback(() => navigate(null), [navigate])
   const reading = section?.icon === 'person'
   const scheme = useAppTheme()
-  const { settings } = useReaderSettings()
+  const { settings, change } = useReaderSettings()
   const theme = settings.theme ?? scheme
   const readerTheme = theme === 'paper' ? `paper-${scheme}` : theme
   useTelegram(section ? goBack : null, scheme, reading ? readerTheme : undefined)
@@ -67,7 +68,10 @@ export function App({ about }: { about: string }) {
     <main key={index ?? 'home'} data-reader={reading ? readerTheme : undefined}>
       {section ? (
         <>
-          <button className="back" onClick={goBack}>← К разделам</button>
+          <div className="section-tools">
+            <button className="back" onClick={goBack}>← К разделам</button>
+            {reading && <ReaderControls settings={settings} theme={theme} change={change} />}
+          </div>
           {reading ? (
             <ReadingPage title={section.title} text={about} settings={settings} />
           ) : (
