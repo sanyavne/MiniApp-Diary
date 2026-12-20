@@ -115,7 +115,6 @@ small { font-size: 12px; }
 .icon {
   display: grid;
   place-items: center;
-
   border-radius: 12px;
   width: 42px;
   height: 42px;
@@ -143,9 +142,9 @@ small { font-size: 12px; }
   padding: 10px 16px;
   margin-bottom: 20px;
 }
-article { padding: 32px 16px; text-align: center; }
+article.panel { padding: 32px 16px; text-align: center; }
 article svg { width: 42px; height: 42px; display: block; margin: 0 auto 12px; }
-article p { margin-top: 12px; }
+article.panel p { margin-top: 12px; }
 @media (hover: hover) {
   .back:hover { border-color: var(--foreground); }
   .row:hover {

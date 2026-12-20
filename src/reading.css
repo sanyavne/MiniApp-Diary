@@ -1,0 +1,69 @@
+@import '@fontsource/literata/400.css';
+@import '@fontsource/literata/400-italic.css';
+@import '@fontsource/literata/700.css';
+
+.reading {
+  --reading-font: 'Literata', Georgia, serif;
+  --reading-size: clamp(1.0625rem, 4.8vw, 1.125rem);
+  --reading-line: 1.58;
+  --reading-indent: 1.5em;
+  --reading-align: justify;
+  --reading-hyphens: auto;
+  --reading-paper: var(--background);
+  --reading-ink: light-dark(var(--navy), #d7cfb6);
+  --reading-accent: var(--accent);
+  --reading-title-size: 1.75em;
+  --reading-heading-size: 1.25em;
+  --reading-heading-align: center;
+  --reading-heading-line: 1.3;
+  --reading-heading-space: 1.4em 0 .65em;
+  --reading-quote-space: 1em;
+  --reading-width: 32rem;
+
+  margin: 0 auto;
+  max-width: var(--reading-width);
+  padding: 0;
+  background-color: var(--reading-paper);
+  color: var(--reading-ink);
+  font: var(--reading-size)/var(--reading-line) var(--reading-font);
+  text-align: var(--reading-align);
+  -webkit-hyphens: var(--reading-hyphens);
+  hyphens: var(--reading-hyphens);
+  overflow-wrap: anywhere;
+}
+
+body:has(.reading)::after { content: none; }
+
+.reading :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--reading-heading-size);
+  line-height: var(--reading-heading-line);
+  text-align: var(--reading-heading-align);
+  letter-spacing: normal;
+  margin: var(--reading-heading-space);
+  hyphens: none;
+}
+
+.reading > h1 {
+  font-size: var(--reading-title-size);
+  margin-top: 0;
+}
+
+.reading p {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  text-indent: var(--reading-indent);
+}
+
+.reading blockquote {
+  border-inline-start: 2px solid var(--reading-accent);
+  margin: var(--reading-quote-space) 0;
+  padding-inline-start: var(--reading-quote-space);
+  font-style: italic;
+  text-align: start;
+}
+
+.reading :is(blockquote, li) p { text-indent: 0; }
+.reading :is(ul, ol) { padding-inline-start: var(--reading-indent); }
+.reading li::marker, .reading a { color: var(--reading-accent); }
+.reading a { text-underline-offset: .2em; }

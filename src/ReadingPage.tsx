@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 import Markdown from 'markdown-to-jsx/react'
 import { openInTelegram } from './telegram'
-import './about.css'
+import './reading.css'
 
 function ArticleLink({ href, children, title }: ComponentProps<'a'>) {
   if (!href || !URL.canParse(href)) return <>{children}</>
@@ -18,12 +18,13 @@ function ArticleLink({ href, children, title }: ComponentProps<'a'>) {
   )
 }
 
-export function About({ text }: { text: string }) {
+export function ReadingPage({ title, text }: { title: string; text: string }) {
   return (
-    <div className="about">
+    <article className="reading" lang="ru">
+      <h1>{title}</h1>
       <Markdown options={{ disableParsingRawHTML: true, overrides: { a: ArticleLink } }}>
         {text}
       </Markdown>
-    </div>
+    </article>
   )
 }

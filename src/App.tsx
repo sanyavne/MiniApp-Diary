@@ -1,5 +1,5 @@
 import data from '../content/stats.json'
-import { About } from './About'
+import { ReadingPage } from './ReadingPage'
 import { useCallback, useState } from 'react'
 import { tap, useTelegram } from './telegram'
 import { Icon } from './Icon'
@@ -62,12 +62,16 @@ export function App({ about }: { about: string }) {
       {section ? (
         <>
           <button className="back" onClick={goBack}>← К разделам</button>
-          <article className="panel">
-            <Icon name={section.icon} />
-            <small>/ дневник</small>
-            <h1>{section.title}</h1>
-            {section.icon === 'person' ? <About text={about} /> : <p>Раздел пока пуст.</p>}
-          </article>
+          {section.icon === 'person' ? (
+            <ReadingPage title={section.title} text={about} />
+          ) : (
+            <article className="panel">
+              <Icon name={section.icon} />
+              <small>/ дневник</small>
+              <h1>{section.title}</h1>
+              <p>Раздел пока пуст.</p>
+            </article>
+          )}
         </>
       ) : (
         <>
