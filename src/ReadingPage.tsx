@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import { useLayoutEffect, type ComponentProps } from 'react'
 import Markdown, { RuleType } from 'markdown-to-jsx/react'
 import { openInTelegram } from './telegram'
 import './reading.css'
@@ -26,6 +26,10 @@ function readingText(text: string) {
 }
 
 export function ReadingPage({ title, text }: { title: string; text: string }) {
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
     <article className="reading" lang="ru">
       <h1>{title}</h1>
