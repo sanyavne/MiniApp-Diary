@@ -1,3 +1,4 @@
+import { About } from './About'
 import { useCallback, useState } from 'react'
 import { tap, useTelegram } from './telegram'
 import { Icon } from './Icon'
@@ -35,7 +36,7 @@ function Header() {
   )
 }
 
-export function App() {
+export function App({ about }: { about: string }) {
   const [index, setIndex] = useState<number | null>(null)
   const section = index === null ? null : sections[index]
   const navigate = useCallback((next: number | null) => {
@@ -54,7 +55,7 @@ export function App() {
             <Icon name={section.icon} />
             <small>/ дневник</small>
             <h1>{section.title}</h1>
-            <p>Раздел пока пуст.</p>
+            {section.icon === 'person' ? <About text={about} /> : <p>Раздел пока пуст.</p>}
           </article>
         </>
       ) : (

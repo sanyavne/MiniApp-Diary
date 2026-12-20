@@ -9,6 +9,8 @@ interface WebApp {
   setHeaderColor(color: string): void
   setBackgroundColor(color: string): void
   HapticFeedback: { impactOccurred(style: 'light'): void }
+  openTelegramLink(url: string): void
+  openLink(url: string): void
   ready(): void
   isVersionAtLeast(version: string): boolean
   onEvent(event: 'themeChanged', handler: Handler): void
@@ -30,6 +32,16 @@ declare global {
 // SDK может создать WebApp и в обычном браузере.
 const sdk = window.Telegram?.WebApp
 const app = sdk && (sdk.initData || sdk.themeParams.bg_color) ? sdk : undefined
+
+export function openInTelegram(url: URL): boolean {
+  if (!app?.isVersionAtLeast('6.1')) return false
+  if (url.hostname === 't.me') {
+    app.openTelegramLink(url.href)
+  } else {
+    app.openLink(url.href)
+  }
+  return true
+}
 
 export function tap() {
   if (app?.isVersionAtLeast('6.1')) app.HapticFeedback.impactOccurred('light')
