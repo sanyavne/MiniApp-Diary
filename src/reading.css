@@ -2,6 +2,20 @@
 @import '@fontsource/literata/400-italic.css';
 @import '@fontsource/literata/700.css';
 
+:root {
+  --paper-day: #f7edc9;
+  --paper-night: #d9cba9;
+  --reading-ink: var(--navy);
+  --reading-accent: #672503;
+}
+
+:root:has(.reading) {
+  --reading-paper: light-dark(var(--paper-day), var(--paper-night));
+  --background: var(--reading-paper);
+  --foreground: var(--reading-ink);
+  --accent: var(--reading-accent);
+}
+
 .reading {
   --reading-font: 'Literata', Georgia, serif;
   --reading-size: clamp(1.0625rem, 4.8vw, 1.125rem);
@@ -9,9 +23,6 @@
   --reading-indent: 1.5em;
   --reading-align: justify;
   --reading-hyphens: auto;
-  --reading-paper: var(--background);
-  --reading-ink: light-dark(var(--navy), #d7cfb6);
-  --reading-accent: var(--accent);
   --reading-title-size: 1.75em;
   --reading-heading-size: 1.25em;
   --reading-heading-align: center;
@@ -23,7 +34,6 @@
   margin: 0 auto;
   max-width: var(--reading-width);
   padding: 0;
-  background-color: var(--reading-paper);
   color: var(--reading-ink);
   font: var(--reading-size)/var(--reading-line) var(--reading-font);
   text-align: var(--reading-align);
