@@ -1,4 +1,4 @@
-import { useLayoutEffect, type ComponentProps } from 'react'
+import { useLayoutEffect, useRef, type ComponentProps } from 'react'
 import Markdown, { RuleType } from 'markdown-to-jsx/react'
 import { openInTelegram } from './telegram'
 import type { Preferences } from './readerSettings'
@@ -26,14 +26,42 @@ function readingText(text: string) {
   return words.map((part, i) => i % 2 === 0 ? part : <span className="breakable" key={i}>{part}</span>)
 }
 
+function ReadingProgress() {
+  const bar = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    function update() {
+      const remaining = document.documentElement.scrollHeight - window.innerHeight
+      const fraction = remaining > 0 ? Math.min(1, Math.max(0, window.scrollY / remaining)) : 1
+      bar.current?.style.setProperty('--progress', String(fraction))
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(document.body)
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    update()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  return <div ref={bar} className="reading-progress" aria-hidden="true" />
+}
+
 export function ReadingPage({ title, text, settings }: { title: string; text: string; settings: Preferences }) {
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
+  const words = text.replace(/\]\([^)]+\)/g, ']').match(/[\p{L}\p{N}]+/gu)?.length ?? 0
+  const minutes = Math.max(1, Math.ceil(words / 180))
+
   return (
     <article className="reading" lang="ru" data-font={settings.font} style={{ fontSize: settings.size }}>
+      <ReadingProgress />
       <h1>{title}</h1>
+      <div className="reading-time">≈ {minutes} мин</div>
       <Markdown options={{
         forceBlock: true,
         disableParsingRawHTML: true,
