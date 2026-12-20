@@ -55,14 +55,15 @@ export function App({ about }: { about: string }) {
     setIndex(next)
   }, [])
   const goBack = useCallback(() => navigate(null), [navigate])
-  useTelegram(section ? goBack : null)
+  const reading = section?.icon === 'person'
+  useTelegram(section ? goBack : null, reading)
 
   return (
     <main key={index ?? 'home'}>
       {section ? (
         <>
           <button className="back" onClick={goBack}>← К разделам</button>
-          {section.icon === 'person' ? (
+          {reading ? (
             <ReadingPage title={section.title} text={about} />
           ) : (
             <article className="panel">

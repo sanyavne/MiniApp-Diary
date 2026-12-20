@@ -47,23 +47,27 @@ export function tap() {
   if (app?.isVersionAtLeast('6.1')) app.HapticFeedback.impactOccurred('light')
 }
 
-export function useTelegram(onBack: Handler | null) {
+export function useTelegram(onBack: Handler | null, reading: boolean) {
   useLayoutEffect(() => {
     if (!app) return
     const updateTheme = () => {
       const root = document.documentElement
       root.dataset.theme = app.colorScheme
       if (!app.isVersionAtLeast('6.1')) return
-      const token = app.colorScheme === 'dark' ? '--navy' : '--cream'
+      const dark = app.colorScheme === 'dark'
+      const token = reading
+        ? (dark ? '--paper-night' : '--paper-day')
+        : (dark ? '--navy' : '--cream')
       const color = getComputedStyle(root).getPropertyValue(token).trim()
       app.setBackgroundColor(color)
       app.setHeaderColor(app.isVersionAtLeast('6.9') ? color : 'bg_color')
     }
     updateTheme()
     app.onEvent('themeChanged', updateTheme)
-    app.ready()
     return () => app.offEvent('themeChanged', updateTheme)
-  }, [])
+  }, [reading])
+
+  useLayoutEffect(() => { app?.ready() }, [])
 
   useLayoutEffect(() => {
     if (!app?.isVersionAtLeast('6.1')) return
