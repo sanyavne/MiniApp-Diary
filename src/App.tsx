@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { tap, useTelegram } from './telegram'
 import { Icon } from './Icon'
-import portrait from '../design-refs/avatar.png'
+import portrait from './assets/avatar.png'
 
 const sections = [
   { title: 'Кто я', icon: 'person', description: 'Об авторе дневника' },
