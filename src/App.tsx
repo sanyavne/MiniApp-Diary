@@ -8,7 +8,7 @@ import portrait from './assets/avatar.png'
 const stats: { value: number; label: string; note?: string }[] = data
 
 const sections = [
-  { title: 'Кто я', icon: 'person', description: 'Об авторе дневника' },
+  { title: 'Кто я', icon: 'person', description: 'Об авторе' },
   { title: 'История канала', icon: 'history', description: 'С чего всё началось' },
   { title: 'Бег', icon: 'run', description: 'Дистанции и тренировки' },
   { title: 'Книги', icon: 'book', description: 'Заметки на полях' },
