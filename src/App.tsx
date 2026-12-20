@@ -1,13 +1,11 @@
-import data from '../content/stats.json'
+import stats from '../content/stats.json'
 import { ReaderControls } from './ReaderControls'
 import { ReadingPage } from './ReadingPage'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useReaderSettings } from './readerSettings'
 import { tap, useAppTheme, useTelegram } from './telegram'
 import { Icon } from './Icon'
 import portrait from './assets/avatar.png'
-
-const stats: { value: number; label: string; note?: string }[] = data
 
 const sections = [
   { title: 'Кто я', icon: 'person', description: 'Об авторе' },
@@ -19,6 +17,39 @@ const sections = [
 ] as const
 
 const subtitle = 'О жизни после сорока'
+
+function Statistics({ animate }: { animate: boolean }) {
+  const [progress, setProgress] = useState(() =>
+    animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1)
+
+  useEffect(() => {
+    if (!animate) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    if (reduced.matches) {
+      setProgress(1)
+      return
+    }
+    const start = performance.now()
+    function tick(now: number) {
+      const elapsed = reduced.matches ? 1 : Math.min(1, Math.max(0, now - start) / 1000)
+      setProgress(1 - (1 - elapsed) ** 3)
+      if (elapsed < 1) frame = requestAnimationFrame(tick)
+    }
+    let frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [animate])
+
+  return (
+    <div className="stats" role="group" aria-label="Статистика">
+      {stats.map(({ label, value }) => (
+        <div className="panel" key={label}>
+          <strong>{Math.floor(value * progress)}</strong>
+          <small>{label}</small>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 function Header({ animate }: { animate: boolean }) {
   return (
@@ -34,15 +65,7 @@ function Header({ animate }: { animate: boolean }) {
           </p>
         </div>
       </header>
-      <div className="stats" role="group" aria-label="Статистика">
-        {stats.map(({ label, value, note }) => (
-          <div className="panel" key={label}>
-            <small>{label}</small>
-            <strong>{value}</strong>
-            {note && <span>{note}</span>}
-          </div>
-        ))}
-      </div>
+      <Statistics animate={animate} />
     </>
   )
 }
