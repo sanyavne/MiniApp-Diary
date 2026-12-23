@@ -70,7 +70,7 @@ function Header({ animate }: { animate: boolean }) {
   )
 }
 
-export function App({ about }: { about: string }) {
+export function App({ about, history }: { about: string; history: string }) {
   const [index, setIndex] = useState<number | null>(null)
   const [firstVisit, setFirstVisit] = useState(true)
   const section = index === null ? null : sections[index]
@@ -80,7 +80,9 @@ export function App({ about }: { about: string }) {
     setIndex(next)
   }, [])
   const goBack = useCallback(() => navigate(null), [navigate])
-  const reading = section?.icon === 'person'
+  const article = section?.icon === 'person' ? about
+    : section?.icon === 'history' ? history : undefined
+  const reading = article !== undefined
   const scheme = useAppTheme()
   const { settings, change } = useReaderSettings()
   const theme = settings.theme ?? scheme
@@ -96,7 +98,7 @@ export function App({ about }: { about: string }) {
             {reading && <ReaderControls settings={settings} theme={theme} change={change} />}
           </div>
           {reading ? (
-            <ReadingPage title={section.title} text={about} settings={settings} />
+            <ReadingPage title={section.title} text={article} settings={settings} />
           ) : (
             <article className="panel">
               <Icon name={section.icon} />
