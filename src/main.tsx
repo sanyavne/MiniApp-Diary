@@ -15,7 +15,7 @@ const articles = { about, history }
 
 // Добавляем разметку только при отображении. Адреса картинок подставляет Vite.
 function render() {
-  const avatars = `---\n\n![Аватар Павла Дурова](${durov}) ![Аватар автора](${author})\n\n`
+  const avatars = `![Аватар Павла Дурова](${durov}) ![Аватар автора](${author})\n\n`
   const story = articles.history.replace(/^(?=Идею для аватарки)/m, avatars)
   root.render(<App about={articles.about} history={story} />)
 }

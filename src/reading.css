@@ -206,17 +206,11 @@ body:has(.reading)::after { content: none; }
 
 @keyframes reading-in { from { opacity: 0; } }
 
-.reading hr {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 1.4em 0 1em;
-}
-
 .reading p:has(> img + img) {
   display: flex;
   justify-content: center;
   gap: 10px;
-  margin: 0 0 1em;
+  margin: .9em 0;
   text-indent: 0;
 }
 
