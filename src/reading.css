@@ -8,6 +8,7 @@
 :root:has([data-reader]) {
   --reading-bg: #f8f9fb;
   --reading-ink: #202630;
+  --caption-color: #60656c;
   --reading-accent: #a63e06;
   --background: var(--reading-bg);
   --foreground: var(--reading-ink);
@@ -19,6 +20,7 @@
 :root:has([data-reader="dark"]) {
   --reading-bg: #12171f;
   --reading-ink: #bbc2cb;
+  --caption-color: #9da5ae;
   --reading-accent: #f5a369;
   color-scheme: dark;
 }
@@ -26,6 +28,7 @@
 :root:has([data-reader^="paper-"]) {
   --reading-bg: #f7edc9;
   --reading-ink: var(--navy);
+  --caption-color: #55544f;
   --reading-accent: #672503;
 }
 
@@ -206,15 +209,30 @@ body:has(.reading)::after { content: none; }
 
 @keyframes reading-in { from { opacity: 0; } }
 
-.reading p:has(> img + img) {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin: .9em 0;
+.reading figure {
+  margin: .9em 0 1.15em;
+  text-align: center;
   text-indent: 0;
 }
 
-.reading p:has(> img + img) img {
+.reading figcaption {
+  margin-top: .5em;
+  color: var(--caption-color);
+  font-size: .88em;
+  line-height: 1.45;
+  white-space: pre-line;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.reading-images {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.reading-images img {
   box-sizing: border-box;
   width: min(42%, 144px);
   aspect-ratio: 1;

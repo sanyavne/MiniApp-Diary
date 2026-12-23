@@ -1,6 +1,8 @@
 import stats from '../content/stats.json'
 import { ReaderControls } from './ReaderControls'
 import { ReadingPage } from './ReadingPage'
+import durov from '../content/history/images/durov.jpg'
+import author from '../content/history/images/my-avatar.jpg'
 import { useCallback, useEffect, useState } from 'react'
 import { useReaderSettings } from './readerSettings'
 import { tap, useAppTheme, useTelegram } from './telegram'
@@ -98,7 +100,15 @@ export function App({ about, history }: { about: string; history: string }) {
             {reading && <ReaderControls settings={settings} theme={theme} change={change} />}
           </div>
           {reading ? (
-            <ReadingPage title={section.title} text={article} settings={settings} />
+            <ReadingPage title={section.title} text={article} settings={settings}
+              illustration={section.icon === 'history' ? {
+                captionStart: 'Идею для аватарки',
+                images: [
+                  { src: durov, alt: 'Аватар Павла Дурова' },
+                  { src: author, alt: 'Аватар автора' },
+                ],
+              } : undefined}
+            />
           ) : (
             <article className="panel">
               <Icon name={section.icon} />

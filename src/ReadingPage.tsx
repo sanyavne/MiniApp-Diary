@@ -49,7 +49,17 @@ function ReadingProgress() {
   return <div ref={bar} className="reading-progress" aria-hidden="true" />
 }
 
-export function ReadingPage({ title, text, settings }: { title: string; text: string; settings: Preferences }) {
+type ReadingProps = {
+  title: string
+  text: string
+  settings: Preferences
+  illustration?: {
+    captionStart: string
+    images: { src: string; alt: string }[]
+  }
+}
+
+export function ReadingPage({ title, text, settings, illustration }: ReadingProps) {
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
   }, [])
@@ -66,7 +76,21 @@ export function ReadingPage({ title, text, settings }: { title: string; text: st
         forceBlock: true,
         disableParsingRawHTML: true,
         overrides: { a: ArticleLink },
-        renderRule(next, node) {
+        renderRule(next, node, _, state) {
+          if (illustration && node.type === RuleType.paragraph) {
+            const [caption] = node.children
+            if (node.children.length === 1 && caption.type === RuleType.text &&
+                caption.text.startsWith(illustration.captionStart)) {
+              return (
+                <figure key={state.key}>
+                  <div className="reading-images">
+                    {illustration.images.map(image => <img key={image.src} {...image} />)}
+                  </div>
+                  <figcaption>{caption.text.replace(/\.\s+/g, '.\n')}</figcaption>
+                </figure>
+              )
+            }
+          }
           return node.type === RuleType.text ? readingText(node.text) : next()
         },
       }}>

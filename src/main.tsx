@@ -6,18 +6,13 @@ import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import about from '../content/about/index.md?raw'
 import history from '../content/history/index.md?raw'
-import durov from '../content/history/images/durov.jpg'
-import author from '../content/history/images/my-avatar.jpg'
 import './style.css'
 
 const root = createRoot(document.getElementById('root')!)
 const articles = { about, history }
 
-// Добавляем разметку только при отображении. Адреса картинок подставляет Vite.
 function render() {
-  const avatars = `![Аватар Павла Дурова](${durov}) ![Аватар автора](${author})\n\n`
-  const story = articles.history.replace(/^(?=Идею для аватарки)/m, avatars)
-  root.render(<App about={articles.about} history={story} />)
+  root.render(<App {...articles} />)
 }
 
 render()
