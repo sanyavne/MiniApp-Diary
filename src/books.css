@@ -77,6 +77,13 @@ main:has(.books, .book-card) .back {
   height: 3px;
   background: currentColor;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .book-duration span {
+    transform-origin: left;
+    transition: transform .65s ease-out;
+  }
+  .book-duration.waiting span { transform: scaleX(0); }
+}
 .book-card { font-size: 19px; }
 .book-card h1 {
   margin: 4px 0 20px;

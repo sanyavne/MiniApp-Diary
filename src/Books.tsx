@@ -34,10 +34,30 @@ for (const item of finished) {
   groups.get(group)!.push(item)
 }
 
+// Помним показанные линии до перезагрузки приложения, в том числе при выходе из раздела.
+const shownLines = new Set<string>()
+
 export function Books({ selected, select }: { selected: Book | null; select: (book: Book) => void }) {
   const listPosition = useRef(0)
+  const list = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
     window.scrollTo(0, selected ? 0 : listPosition.current)
+    if (!list.current || !('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        shownLines.add(target.getAttribute('data-book')!)
+        target.classList.remove('waiting')
+        observer.unobserve(target)
+      }
+    }, { threshold: 0.5 })
+    list.current.querySelectorAll<HTMLElement>('.book-duration').forEach(line => {
+      if (shownLines.has(line.dataset.book!)) return
+      line.classList.add('waiting')
+      observer.observe(line)
+    })
+    return () => observer.disconnect()
   }, [selected])
 
   function open(book: Book) {
@@ -47,7 +67,7 @@ export function Books({ selected, select }: { selected: Book | null; select: (bo
 
   if (selected) return <BookCard book={selected} />
   return (
-    <section className="books">
+    <section className="books" ref={list}>
       <h1><strong>{finished.length}</strong> книги за {year} год</h1>
       {[...groups].map(([group, entries]) => (
         <section className="book-month" key={group}>
@@ -57,7 +77,7 @@ export function Books({ selected, select }: { selected: Book | null; select: (bo
               <span className="book-author">{book.author}</span>
               <span className="book-title">{book.title}</span>
               {days !== undefined && (
-                <span className="book-duration">
+                <span className="book-duration" data-book={book.title}>
                   <span style={{ width: (100 * days / longest) + '%' }} />
                   {days} дн.
                 </span>
