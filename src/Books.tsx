@@ -1,0 +1,109 @@
+import { useLayoutEffect, useRef } from 'react'
+import Markdown from 'markdown-to-jsx/react'
+import shelf from '../content/books/shelf.json'
+import posts from '../content/books/war-and-peace.json'
+import { ArticleLink } from './ReadingPage'
+import './books.css'
+
+export type Book = typeof shelf[number]
+const year = 2026
+const monthName = new Intl.DateTimeFormat('ru', { month: 'long', timeZone: 'UTC' })
+
+// Считаем календарные дни без поправок на часовой пояс устройства.
+function calendarDate(value: string) {
+  const [day, month, fullYear = year] = value.split('.').map(Number)
+  return Date.UTC(fullYear, month - 1, day)
+}
+
+function entry(book: Book) {
+  if (book.current || book.dates === 'без даты') return { book, end: Infinity }
+  const [first, last] = book.dates.split('–')
+  const end = calendarDate(last ?? first)
+  const days = last ? (end - calendarDate(first)) / 86400000 + 1 : undefined
+  return { book, end, days }
+}
+
+const current = shelf.find(book => book.current)
+const finished = shelf.filter(book => !book.current).map(entry).sort((a, b) => a.end - b.end)
+const longest = Math.max(...finished.map(item => item.days ?? 0))
+const groups = new Map<string, typeof finished>()
+if (current) groups.set('Читаю сейчас', [entry(current)])
+for (const item of finished) {
+  const group = Number.isFinite(item.end) ? monthName.format(item.end) : 'Без точных дат'
+  if (!groups.has(group)) groups.set(group, [])
+  groups.get(group)!.push(item)
+}
+
+export function Books({ selected, select }: { selected: Book | null; select: (book: Book) => void }) {
+  const listPosition = useRef(0)
+  useLayoutEffect(() => {
+    window.scrollTo(0, selected ? 0 : listPosition.current)
+  }, [selected])
+
+  function open(book: Book) {
+    listPosition.current = window.scrollY
+    select(book)
+  }
+
+  if (selected) return <BookCard book={selected} />
+  return (
+    <section className="books">
+      <h1><strong>{finished.length}</strong> книги за {year} год</h1>
+      {[...groups].map(([group, entries]) => (
+        <section className="book-month" key={group}>
+          <h2>{group}</h2>
+          {entries.map(({ book, days }) => (
+            <button type="button" className="book-entry" key={book.title} onClick={() => open(book)}>
+              <span className="book-author">{book.author}</span>
+              <span className="book-title">{book.title}</span>
+              {days !== undefined && (
+                <span className="book-duration">
+                  <span style={{ width: (100 * days / longest) + '%' }} />
+                  {days} дн.
+                </span>
+              )}
+            </button>
+          ))}
+        </section>
+      ))}
+    </section>
+  )
+}
+
+function BookCard({ book }: { book: Book }) {
+  const novel = book.title === 'Война и мир'
+  return (
+    <article className="book-card">
+      <small>{book.author} · 2026</small>
+      <h1>{book.title}</h1>
+      {novel && <p>Лев Толстой писал роман в 1863–1869 годах. Это эпопея о русском обществе времён войн с Наполеоном, в центре судьбы Пьера Безухова, Болконских и Ростовых</p>}
+      <div className="book-dates">{book.dates}{book.current && ' · читаю сейчас'}</div>
+      {novel ? <WarAndPeace /> : <p>Скоро</p>}
+    </article>
+  )
+}
+
+function WarAndPeace() {
+  return (
+    <>
+      <blockquote>«Эта книга меня заземлила»</blockquote>
+      <h2>Как я читал</h2>
+      {posts.reading.map(post => (
+        <details key={post.date} className="panel">
+          <summary>{post.date}</summary>
+          <Markdown options={{ forceBlock: true, disableParsingRawHTML: true, overrides: { a: ArticleLink } }}>
+            {post.text}
+          </Markdown>
+        </details>
+      ))}
+      <h2>Ещё о романе</h2>
+      <div className="more-posts">
+        {posts.more.map(post => (
+          <ArticleLink key={post.url} href={post.url} title="Открыть в Telegram">
+            <small>{post.date}</small><span>{post.start}</span>↗
+          </ArticleLink>
+        ))}
+      </div>
+    </>
+  )
+}

@@ -1,4 +1,6 @@
 .tools/
+/content/books/Война и мир — посты по датам.md
+/content/books/book-*.png
 backup/
 node_modules/
 dist/

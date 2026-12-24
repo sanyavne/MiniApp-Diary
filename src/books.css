@@ -1,0 +1,130 @@
+@import '@fontsource/roboto-condensed/400.css';
+@import '@fontsource/roboto-condensed/700.css';
+@import '@fontsource/roboto-condensed/400-italic.css';
+
+body:has(.books, .book-card) {
+  color-scheme: dark;
+  --background: #101011;
+  --foreground: #f6f1e4;
+  --muted: #bbb6af;
+  --accent: #ff5954;
+  --line: #ffffff30;
+  --surface: #1b1b1c;
+  font-family: "Roboto Condensed", sans-serif;
+}
+body:has(main :is(.books, .book-card))::after { content: none; }
+main:has(.books, .book-card) .back {
+  border: none;
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+.books h1 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: clamp(20px, 5.6vw, 26px);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.books h1 strong {
+  font-size: clamp(96px, 28vw, 136px);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.book-month { margin: 36px 0; }
+.book-month h2 {
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 20px;
+  color: var(--accent);
+}
+.book-month h2::first-letter { text-transform: uppercase; }
+.book-entry {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 14px 0;
+  background: transparent;
+  text-align: left;
+}
+.book-author, .book-card small, .book-dates {
+  display: block;
+  color: var(--muted);
+  font-size: 16px;
+}
+.book-title {
+  display: block;
+  font-size: clamp(30px, 8.4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.book-entry:active .book-title { color: var(--accent); }
+@media (hover: hover) {
+  .book-entry:hover .book-title { color: var(--accent); }
+}
+.book-duration {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* У всех линий одна шкала, справа оставляем место для подписи. */
+  width: calc(100% - 3.5em);
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.book-duration span {
+  flex: none;
+  height: 3px;
+  background: currentColor;
+}
+.book-card { font-size: 19px; }
+.book-card h1 {
+  margin: 4px 0 20px;
+  font-size: clamp(34px, 9vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.book-card p {
+  font: inherit;
+  line-height: 1.55;
+  color: inherit;
+  margin: 0 0 1em;
+}
+.book-dates { margin-bottom: 16px; }
+.book-card > blockquote {
+  margin: 28px 0;
+  color: var(--accent);
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.book-card details blockquote {
+  margin: 1em 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+}
+.book-card h2 { font-size: 25px; margin: 32px 0 12px; }
+.book-card details.panel {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.book-card summary { cursor: pointer; padding: 14px 0; }
+.book-card a { color: var(--accent); }
+.more-posts a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  text-decoration: none;
+}
+.more-posts span { color: var(--foreground); }

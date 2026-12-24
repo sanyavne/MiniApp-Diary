@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useReaderSettings } from './readerSettings'
 import { tap, useAppTheme, useTelegram } from './telegram'
 import { Icon } from './Icon'
+import { Books, type Book } from './Books'
 import portrait from './assets/avatar.png'
 
 const sections = [
@@ -81,7 +82,11 @@ export function App({ about, history }: { about: string; history: string }) {
     setFirstVisit(false)
     setIndex(next)
   }, [])
-  const goBack = useCallback(() => navigate(null), [navigate])
+  const [book, setBook] = useState<Book | null>(null)
+  const goBack = useCallback(() => {
+    if (book) setBook(null)
+    else navigate(null)
+  }, [book, navigate])
   const article = section?.icon === 'person' ? about
     : section?.icon === 'history' ? history : undefined
   const reading = article !== undefined
@@ -97,10 +102,12 @@ export function App({ about, history }: { about: string; history: string }) {
       {section ? (
         <>
           <div className="section-tools">
-            <button className="back" onClick={goBack}>← К разделам</button>
+            <button className="back" onClick={goBack}>← {book ? 'К списку книг' : 'К разделам'}</button>
             {reading && <ReaderControls settings={settings} theme={theme} change={change} />}
           </div>
-          {reading ? (
+          {section.icon === 'book' ? (
+            <Books selected={book} select={setBook} />
+          ) : reading ? (
             <ReadingPage title={section.title} text={article} settings={settings}
               illustration={section.icon === 'history' ? {
                 captionStart: 'Идею для аватарки',

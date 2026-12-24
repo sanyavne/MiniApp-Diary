@@ -4,7 +4,7 @@ import { openInTelegram } from './telegram'
 import type { Preferences } from './readerSettings'
 import './reading.css'
 
-function ArticleLink({ href, children, title }: ComponentProps<'a'>) {
+export function ArticleLink({ href, children, title }: ComponentProps<'a'>) {
   if (!href || !URL.canParse(href)) return <>{children}</>
   const url = new URL(href)
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return <>{children}</>
