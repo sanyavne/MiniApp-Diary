@@ -20,7 +20,7 @@ main {
   padding-left: calc(1rem + max(env(safe-area-inset-left, 0px), var(--tg-safe-area-inset-left, 0px)) + var(--tg-content-safe-area-inset-left, 0px));
 }
 
-body::after {
+body:not(:has(.home))::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -41,12 +41,38 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   border: 1px solid var(--line);
   border-radius: 16px;
 }
+.home {
+  position: relative;
+  isolation: isolate;
+}
+.home::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 52% 32% at 20% 16%, var(--light-blue), transparent),
+    radial-gradient(ellipse 50% 40% at 82% 36%, var(--light-warm), transparent),
+    radial-gradient(ellipse 56% 30% at 27% 70%, var(--light-blue), transparent);
+  mask-image: linear-gradient(to right, transparent, black 22%, black 78%, transparent);
+  pointer-events: none;
+}
+.home .panel {
+  border-color: var(--edge);
+  box-shadow: inset 0 1px var(--shine), var(--halo, 0 0 transparent);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .home .panel {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
 header {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 5vw, 28px);
-  padding: clamp(14px, 4vw, 24px);
-  border-radius: 22px;
+  gap: 16px;
+  padding: 20px;
 }
 img {
   width: clamp(76px, 24vw, 116px);
@@ -88,7 +114,7 @@ small { font-size: 12px; }
 .stats, nav { display: grid; gap: 8px; }
 .stats {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 10px 0 20px;
+  margin: 8px 0 20px;
 }
 .stats div {
   padding: 12px 4px;
@@ -103,7 +129,7 @@ small { font-size: 12px; }
 }
 .stats small {
   display: block;
-  margin-top: 5px;
+  margin-top: 4px;
   font-size: clamp(11px, 3.2vw, 13px);
   line-height: 1.35;
   white-space: nowrap;
@@ -120,8 +146,8 @@ small { font-size: 12px; }
   display: grid;
   place-items: center;
   border-radius: 12px;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   flex: none;
 }
 .title { font-size: 17px; flex: 1; }
@@ -132,18 +158,9 @@ small { font-size: 12px; }
   letter-spacing: normal;
 }
 .row > svg { width: 19px; }
-.row > svg, .row small { color: var(--row-ink, var(--accent)); }
-.row .description { color: var(--row-ink, var(--muted)); }
-.row {
-  background: var(--row-fill, var(--surface));
-  color: var(--row-ink, inherit);
-}
-.row .icon { background: var(--row-icon, var(--tint)); }
-.row:is(:active, :focus-visible) {
-  --row-fill: var(--accent);
-  --row-ink: var(--background);
-  --row-icon: var(--clear);
-}
+.row > svg { color: var(--accent); }
+.row .icon { background: var(--tint); }
+.home .row:is(:active, :focus-visible) { border-color: var(--accent); }
 .back {
   background: var(--clear);
   border: 1px solid var(--accent);
@@ -156,27 +173,29 @@ article svg { width: 42px; height: 42px; display: block; margin: 0 auto 12px; }
 article.panel p { margin-top: 12px; }
 @media (hover: hover) {
   .back:hover { border-color: var(--foreground); }
-  .row:hover {
-    --row-fill: var(--accent);
-    --row-ink: var(--background);
-    --row-icon: var(--clear);
-  }
+  .home .row:hover { border-color: var(--accent); }
 }
 @media (max-width: 370px) {
-  .row { gap: 7px; padding: 11px 9px; }
+  header { padding: 16px; }
+  .row { gap: 8px; padding: 12px 8px; }
   .title { font-size: 16px; }
   .description { font-size: 11px; }
-  .icon { width: 34px; height: 38px; }
-
+  .icon { width: 36px; height: 36px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  header { box-shadow: 0 0 44px -5px var(--glow); }
+  .row:active { --halo: 0 0 16px var(--glow); }
+  @media (hover: hover) {
+    .row:hover { --halo: 0 0 16px var(--glow); }
+  }
   body, .panel, .icon, small, p, .description, svg, button {
     transition: color .28s, background-color .28s, border-color .25s, transform .12s;
   }
   main { animation: enter .24s ease-out; }
-  .row { animation: enter .26s ease-out backwards; }
+  .row {
+    transition: color .28s, background-color .28s, border-color .2s, box-shadow .2s, transform .12s;
+    animation: enter .26s ease-out backwards;
+  }
   .row:nth-of-type(2) { animation-delay: .045s; }
   .row:nth-of-type(3) { animation-delay: .09s; }
   .row:nth-of-type(4) { animation-delay: .135s; }

@@ -12,8 +12,16 @@
   --muted: light-dark(var(--steel), #abc0d2);
   --line: light-dark(#24354744, #f7edc934);
   --tint: light-dark(#2435470e, var(--steel));
-  --glow: #ff842c30;
   --clear: transparent;
+}
+
+.home {
+  --light-blue: light-dark(#639bd673, #387ada80);
+  --light-warm: light-dark(#ff903871, #f0793259);
+  --glass: light-dark(#fff9e887, #101c309c);
+  --edge: light-dark(#64583b36, #c0dcff33);
+  --shine: light-dark(#ffffffbf, #e1eeff38);
+  --glow: light-dark(#d258003d, #ff963d42);
 }
 
 :root[data-theme="dark"] { color-scheme: dark; }

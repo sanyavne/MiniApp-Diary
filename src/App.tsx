@@ -92,7 +92,8 @@ export function App({ about, history }: { about: string; history: string }) {
   useTelegram(section ? goBack : null, scheme, reading ? readerTheme : undefined)
 
   return (
-    <main key={index ?? 'home'} data-reader={reading ? readerTheme : undefined}>
+    <main key={index ?? 'home'} className={section ? undefined : 'home'}
+      data-reader={reading ? readerTheme : undefined}>
       {section ? (
         <>
           <div className="section-tools">
