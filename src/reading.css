@@ -9,7 +9,7 @@
   --reading-bg: #f8f9fb;
   --reading-ink: #202630;
   --caption-color: #60656c;
-  --reading-accent: var(--deep-red);
+  --reading-accent: var(--deep-orange);
   --background: var(--reading-bg);
   --foreground: var(--reading-ink);
   --accent: var(--reading-accent);
@@ -21,7 +21,7 @@
   --reading-bg: #12171f;
   --reading-ink: #bbc2cb;
   --caption-color: #9da5ae;
-  --reading-accent: var(--red);
+  --reading-accent: var(--orange);
   color-scheme: dark;
 }
 
@@ -29,7 +29,7 @@
   --reading-bg: #f7edc9;
   --reading-ink: var(--navy);
   --caption-color: #55544f;
-  --reading-accent: #891827;
+  --reading-accent: #7c3000;
 }
 
 :root:has([data-reader="paper-dark"]) { --reading-bg: #d9cba9; }

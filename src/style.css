@@ -92,9 +92,9 @@ p, .description {
   font-size: clamp(14px, 3.7vw, 16px);
   color: var(--muted);
 }
-header h1, .stats strong, .title {
-  font-weight: 700;
-  letter-spacing: -.025em;
+header h1, .stats strong, .title, .submenu h1 {
+  font-weight: 400;
+  letter-spacing: -.015em;
 }
 header h1 {
   font-size: clamp(36px, 10vw, 52px);
@@ -109,7 +109,7 @@ header h1 {
   text-wrap: balance;
   font-variant-ligatures: none;
 }
-small { font-size: 14px; }
+small { font-size: 15px; }
 .stats, nav { display: grid; gap: 8px; }
 .stats {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -122,6 +122,7 @@ small { font-size: 14px; }
 }
 .stats strong {
   display: block;
+  color: var(--accent);
   font-size: clamp(26px, 7vw, 32px);
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
@@ -129,7 +130,8 @@ small { font-size: 14px; }
 .stats small {
   display: block;
   margin-top: 4px;
-  font-size: clamp(13px, 3.6vw, 15px);
+  font-size: clamp(14px, 4vw, 16px);
+  color: var(--muted);
   line-height: 1.35;
   white-space: nowrap;
 }
@@ -149,9 +151,10 @@ small { font-size: 14px; }
   height: 40px;
   flex: none;
 }
-.title { font-size: 19px; flex: 1; }
+.title { font-size: 22px; flex: 1; }
 .description {
   display: block;
+  font-size: clamp(15px, 4vw, 17px);
   font-weight: 400;
   letter-spacing: normal;
 }
@@ -209,7 +212,7 @@ article.panel p { margin-top: 12px; }
 @media (max-width: 370px) {
   header { padding: 16px; }
   .row { gap: 8px; padding: 12px 8px; }
-  .title { font-size: 18px; }
+  .title { font-size: 21px; }
   .icon { width: 36px; height: 36px; }
 }
 

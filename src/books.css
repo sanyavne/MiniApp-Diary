@@ -1,12 +1,3 @@
-body:has(.books, .book-card) {
-  color-scheme: dark;
-  --background: #101011;
-  --foreground: #f6f1e4;
-  --muted: #bbb6af;
-  --accent: var(--red);
-  --line: #ffffff30;
-  --surface: #1b1b1c;
-}
 body:has(main :is(.books, .book-card))::after { content: none; }
 main:has(.books, .book-card) .back {
   border: none;
@@ -36,6 +27,7 @@ main:has(.books, .book-card) .back {
   color: var(--accent);
 }
 .book-month h2::first-letter { text-transform: uppercase; }
+.book-month[data-current] h2, .book-dates span { color: var(--current); }
 .book-entry {
   display: block;
   width: 100%;
@@ -101,10 +93,11 @@ main:has(.books, .book-card) .back {
 .book-dates { margin-bottom: 16px; }
 .book-card > blockquote {
   margin: 28px 0;
-  color: var(--accent);
-  font-size: 32px;
-  line-height: 1.15;
-  font-weight: 700;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 400;
 }
 .book-card details blockquote {
   margin: 1em 0;

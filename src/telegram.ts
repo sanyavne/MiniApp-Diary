@@ -8,6 +8,7 @@ interface WebApp {
   colorScheme: 'light' | 'dark'
   setHeaderColor(color: string): void
   setBackgroundColor(color: string): void
+  setBottomBarColor(color: string): void
   DeviceStorage?: {
     getItem(key: string, callback: (error: unknown, value?: string) => void): void
     setItem(key: string, value: string, callback: (error: unknown, stored?: boolean) => void): void
@@ -79,6 +80,7 @@ export function useTelegram(onBack: Handler | null, scheme: 'light' | 'dark', re
     const color = getComputedStyle(root).getPropertyValue(token).trim()
     app.setBackgroundColor(color)
     app.setHeaderColor(app.isVersionAtLeast('6.9') ? color : 'bg_color')
+    if (app.isVersionAtLeast('7.10')) app.setBottomBarColor(color)
   }, [readerTheme, scheme])
 
   useLayoutEffect(() => { app?.ready() }, [])

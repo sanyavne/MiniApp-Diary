@@ -117,7 +117,7 @@ function BookCard({ book, year }: { book: Book; year: number }) {
       <small>{book.author} · {year}</small>
       <h1>{book.title}</h1>
       {novel && <p>Лев Толстой писал роман в 1863–1869 годах. Это эпопея о русском обществе времён войн с Наполеоном, в центре судьбы Пьера Безухова, Болконских и Ростовых</p>}
-      <div className="book-dates">{book.dates}{book.current && ' · читаю сейчас'}</div>
+      <div className="book-dates">{book.dates}{book.current && <span> · читаю сейчас</span>}</div>
       {novel ? <WarAndPeace /> : <p>Скоро</p>}
     </article>
   )
