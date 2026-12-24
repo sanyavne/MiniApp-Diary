@@ -3,11 +3,11 @@
   --navy: #080e1a;
   --cream: #f7edc9;
   --steel: #243547;
-  --orange: #ff994d;
-  --rust: #993700;
+  --red: #ff5954;
+  --deep-red: #a11b28;
   --background: light-dark(var(--cream), var(--navy));
   --foreground: light-dark(var(--navy), var(--cream));
-  --accent: light-dark(var(--rust), var(--orange));
+  --accent: light-dark(var(--deep-red), var(--red));
   --surface: light-dark(#fff6dc, #101b2a);
   --muted: light-dark(var(--steel), #abc0d2);
   --line: light-dark(#24354744, #f7edc934);
@@ -17,11 +17,11 @@
 
 .home {
   --light-blue: light-dark(#639bd673, #387ada80);
-  --light-warm: light-dark(#ff903871, #f0793259);
+  --light-warm: light-dark(#ff59545c, #ff595446);
   --glass: light-dark(#fff9e887, #101c309c);
   --edge: light-dark(#64583b36, #c0dcff33);
   --shine: light-dark(#ffffffbf, #e1eeff38);
-  --glow: light-dark(#d258003d, #ff963d42);
+  --glow: light-dark(#a11b2840, #ff595454);
 }
 
 :root[data-theme="dark"] { color-scheme: dark; }

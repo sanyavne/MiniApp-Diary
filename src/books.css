@@ -1,16 +1,11 @@
-@import '@fontsource/roboto-condensed/400.css';
-@import '@fontsource/roboto-condensed/700.css';
-@import '@fontsource/roboto-condensed/400-italic.css';
-
 body:has(.books, .book-card) {
   color-scheme: dark;
   --background: #101011;
   --foreground: #f6f1e4;
   --muted: #bbb6af;
-  --accent: #ff5954;
+  --accent: var(--red);
   --line: #ffffff30;
   --surface: #1b1b1c;
-  font-family: "Roboto Condensed", sans-serif;
 }
 body:has(main :is(.books, .book-card))::after { content: none; }
 main:has(.books, .book-card) .back {

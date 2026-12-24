@@ -9,7 +9,7 @@
   --reading-bg: #f8f9fb;
   --reading-ink: #202630;
   --caption-color: #60656c;
-  --reading-accent: #a63e06;
+  --reading-accent: var(--deep-red);
   --background: var(--reading-bg);
   --foreground: var(--reading-ink);
   --accent: var(--reading-accent);
@@ -21,7 +21,7 @@
   --reading-bg: #12171f;
   --reading-ink: #bbc2cb;
   --caption-color: #9da5ae;
-  --reading-accent: #f5a369;
+  --reading-accent: var(--red);
   color-scheme: dark;
 }
 
@@ -29,7 +29,7 @@
   --reading-bg: #f7edc9;
   --reading-ink: var(--navy);
   --caption-color: #55544f;
-  --reading-accent: #672503;
+  --reading-accent: #891827;
 }
 
 :root:has([data-reader="paper-dark"]) { --reading-bg: #d9cba9; }
@@ -138,7 +138,7 @@ body:has(.reading)::after { content: none; }
 
 .reader-controls .reader-toggle {
   border-color: var(--accent);
-  font: 500 20px 'Inter', sans-serif;
+  font-size: 20px;
   min-height: 46px;
   min-width: 52px;
 }
@@ -156,7 +156,7 @@ body:has(.reading)::after { content: none; }
   border: 1px solid var(--line);
   border-radius: 16px;
   box-shadow: 0 6px 24px #0002;
-  font: 400 14px/1.35 'Inter', sans-serif;
+  font: 400 16px/1.35 var(--ui-font);
 }
 
 .reader-options {
@@ -185,7 +185,7 @@ body:has(.reading)::after { content: none; }
 
 .reading-time {
   margin: 6px 0 24px;
-  font: 400 13px/1.5 'JetBrains Mono', monospace;
+  font: 400 15px/1.5 var(--ui-font);
   text-align: center;
   color: var(--reading-accent);
 }
@@ -196,7 +196,7 @@ body:has(.reading)::after { content: none; }
   inset-inline: 0;
   top: calc(max(env(safe-area-inset-top, 0px), var(--tg-safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px));
   height: 3px;
-  background: #e87932;
+  background: var(--reading-accent);
   transform-origin: left;
   transform: scaleX(var(--progress, 0));
   pointer-events: none;

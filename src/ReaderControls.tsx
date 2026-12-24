@@ -56,7 +56,7 @@ export function ReaderControls({ settings, theme, change }: Props) {
           <div className="reader-options" role="group" aria-label="Шрифт">
             {(['Inter', 'Literata'] as const).map(font => (
               <button key={font} aria-pressed={settings.font === font}
-                style={{ fontFamily: font }} onClick={() => change({ font })}>{font}</button>
+                onClick={() => change({ font })}>{font}</button>
             ))}
           </div>
           <button className="reader-auto" aria-pressed={!settings.theme}
