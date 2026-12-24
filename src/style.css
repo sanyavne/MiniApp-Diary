@@ -158,6 +158,39 @@ small { font-size: 14px; }
 .row > svg { width: 19px; }
 .row > svg { color: var(--accent); }
 .row .icon { background: var(--tint); }
+.about-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+}
+.about-links button {
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  font-size: 16px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.submenu h1 { margin: 8px 0 24px; font-size: 36px; }
+.submenu > :is(button, div, a) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0;
+  border: none;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  background: transparent;
+  font-size: 21px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.submenu :is(button, a) { color: var(--accent); }
+.submenu :is(button, a):hover { color: var(--foreground); }
+.submenu small { color: var(--muted); font-size: 16px; }
 .home .row:is(:active, :focus-visible) { border-color: var(--accent); }
 .back {
   background: var(--clear);
