@@ -92,7 +92,7 @@ p, .description {
   font-size: clamp(14px, 3.7vw, 16px);
   color: var(--muted);
 }
-header h1, .stats strong, .title, .submenu h1 {
+header h1, .stats strong, .title, .placeholder h1 {
   font-weight: 400;
   letter-spacing: -.015em;
 }
@@ -166,8 +166,9 @@ small { font-size: 15px; }
   padding: 12px 14px;
 }
 .about-links .title { font-size: clamp(20px, 5vw, 23px); }
-.submenu h1 { margin: 8px 0 24px; font-size: 36px; }
-.submenu > :is(button, div, a) {
+.placeholder h1 { margin: 8px 0 24px; font-size: 36px; }
+.placeholder p { font-size: 19px; margin-bottom: 24px; }
+.placeholder a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -181,9 +182,8 @@ small { font-size: 15px; }
   line-height: 1.25;
   text-decoration: none;
 }
-.submenu :is(button, a) { color: var(--accent); }
-.submenu :is(button, a):hover { color: var(--foreground); }
-.submenu small { color: var(--muted); font-size: 16px; }
+.placeholder a { color: var(--accent); }
+.placeholder a:hover { color: var(--foreground); }
 .home button.panel:is(:active, :focus-visible) { border-color: var(--accent); }
 .back {
   background: var(--clear);

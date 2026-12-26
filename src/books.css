@@ -9,7 +9,7 @@ body:has(main :is(.books, .book-card))::after { content: none; }
 }
 .books h1 strong {
   font-weight: 400;
-  font-size: clamp(96px, 28vw, 136px);
+  font-size: clamp(52px, 15vw, 72px);
   line-height: 1;
   letter-spacing: -.055em;
 }

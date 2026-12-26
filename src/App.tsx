@@ -7,16 +7,16 @@ import { useCallback, useEffect, useState } from 'react'
 import { useReaderSettings } from './readerSettings'
 import { tap, useAppTheme, useTelegram } from './telegram'
 import { Icon } from './Icon'
-import { Books, bookYears, type Book, type BookYear } from './Books'
+import { Books, type Book } from './Books'
 import portrait from './assets/avatar.png'
 
 const sections = [
-  { title: 'Читаю', id: 'book', description: 'Книги и заметки', upcoming: ['Почему я читаю', 'Мой топ-10'] },
-  { title: 'Бегу', id: 'run', description: 'Дистанции и тренировки', upcoming: ['Почему я бегаю', 'Километры по годам', 'Главные пробежки'] },
-  { title: 'Думаю', id: 'thought', description: 'Тексты и эссе', upcoming: ['Избранное и эссе', 'Открыть наугад'] },
+  { title: 'Читаю', description: 'Книги и заметки' },
+  { title: 'Бегу', description: 'Дистанции и тренировки' },
+  { title: 'Думаю', description: 'Тексты и эссе' },
 ] as const
 
-type Page = typeof sections[number] | 'Кто я' | 'История канала' | 'Прочитано' | BookYear
+type Page = typeof sections[number]['title'] | 'Кто я' | 'История канала'
 
 const subtitle = 'О жизни после сорока'
 
@@ -73,23 +73,19 @@ function Header({ animate }: { animate: boolean }) {
 }
 
 export function App({ about, history }: { about: string; history: string }) {
-  const [path, setPath] = useState<Page[]>([])
+  const [page, setPage] = useState<Page | null>(null)
   const [firstVisit, setFirstVisit] = useState(true)
   const [book, setBook] = useState<Book | null>(null)
-  const page = path.at(-1)
-  const parent = path.at(-2)
   const navigate = (next: Page) => {
     tap()
     setFirstVisit(false)
-    setPath(previous => [...previous, next])
+    setPage(next)
   }
   const goBack = useCallback(() => {
     tap()
     if (book) setBook(null)
-    else setPath(previous => previous.slice(0, -1))
+    else setPage(null)
   }, [book])
-  const backLabel = book ? 'К списку книг' : parent === 'Прочитано' ? 'К годам'
-    : parent && typeof parent === 'object' && 'title' in parent ? parent.title : 'К разделам'
   const reading = page === 'Кто я' || page === 'История канала'
   const scheme = useAppTheme()
   const { settings, change } = useReaderSettings()
@@ -98,12 +94,12 @@ export function App({ about, history }: { about: string; history: string }) {
   useTelegram(page ? goBack : null, scheme, reading ? readerTheme : undefined)
 
   return (
-    <main key={path.length} className={!page ? 'home' : undefined}
+    <main key={page ?? 'home'} className={!page ? 'home' : undefined}
       data-reader={reading ? readerTheme : undefined}>
       {page ? (
         <>
           <div className="section-tools">
-            <button className="back" onClick={goBack}>← {backLabel}</button>
+            <button className="back" onClick={goBack}>← {book ? 'К списку книг' : 'К разделам'}</button>
             {reading && <ReaderControls settings={settings} theme={theme} change={change} />}
           </div>
           {reading ? (
@@ -116,29 +112,13 @@ export function App({ about, history }: { about: string; history: string }) {
                 ],
               } : undefined}
             />
-          ) : page === 'Прочитано' ? (
-            <section className="submenu">
-              <h1>Прочитано</h1>
-              {bookYears.map(data => (
-                <button key={data.year} onClick={() => navigate(data)}>
-                  {data.year} год <Icon name="arrow" />
-                </button>
-              ))}
-            </section>
-          ) : 'year' in page ? (
-            <Books data={page} selected={book} select={next => { tap(); setBook(next) }} />
+          ) : page === 'Читаю' ? (
+            <Books selected={book} select={next => { tap(); setBook(next) }} />
           ) : (
-            <section className="submenu">
-              <h1>{page.title}</h1>
-              {page.upcoming.map(title => (
-                <div key={title}>{title}<small>Скоро</small></div>
-              ))}
-              {page.id === 'book' && (
-                <button onClick={() => navigate(bookYears.length === 1 ? bookYears[0] : 'Прочитано')}>
-                  Прочитано <Icon name="arrow" />
-                </button>
-              )}
-              {page.id === 'thought' && (
+            <section className="placeholder">
+              <h1>{page}</h1>
+              <p>Скоро</p>
+              {page === 'Думаю' && (
                 <ArticleLink href="https://t.me/dikorovno">Весь архив в Telegram <span>↗</span></ArticleLink>
               )}
             </section>
@@ -158,7 +138,7 @@ export function App({ about, history }: { about: string; history: string }) {
           <nav aria-label="Разделы">
             <small className="label">разделы</small>
             {sections.map(section => (
-              <button className="panel row" key={section.title} onClick={() => navigate(section)}>
+              <button className="panel row" key={section.title} onClick={() => navigate(section.title)}>
                 <span className="title">{section.title}<span className="description">{section.description}</span></span>
                 <Icon name="arrow" />
               </button>

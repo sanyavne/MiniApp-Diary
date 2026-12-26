@@ -12,12 +12,6 @@ export interface Book {
   current?: boolean
 }
 
-const shelves: Record<number, Book[]> = { 2026: shelf }
-const extraYears = import.meta.glob<Book[]>('../content/books/[0-9][0-9][0-9][0-9].json', { eager: true, import: 'default' })
-for (const [path, books] of Object.entries(extraYears)) {
-  const match = path.match(/\/(\d{4})\.json$/)
-  if (match) shelves[Number(match[1])] = books
-}
 const monthName = new Intl.DateTimeFormat('ru', { month: 'long', timeZone: 'UTC' })
 const plural = new Intl.PluralRules('ru')
 
@@ -28,7 +22,7 @@ function calendarDate(value: string, year: number) {
 }
 
 function makeYear(year: number) {
-  const entries = shelves[year].map(book => {
+  const entries = shelf.map(book => {
     if (book.current || book.dates === 'без даты') return { book, end: Infinity }
     const [first, last] = book.dates.split('–')
     const end = calendarDate(last ?? first, year)
@@ -50,14 +44,12 @@ function makeYear(year: number) {
   return { year, count: finished.length, noun, longest, groups }
 }
 
-export const bookYears = Object.keys(shelves).map(Number).sort((a, b) => b - a).map(makeYear)
-export type BookYear = typeof bookYears[number]
+const { year, count, noun, longest, groups } = makeYear(2026)
 
 // Помним показанные линии до перезагрузки приложения, в том числе при выходе из раздела.
 const shownLines = new Set<string>()
 
-export function Books({ data, selected, select }: { data: BookYear; selected: Book | null; select: (book: Book) => void }) {
-  const { year, count, noun, longest, groups } = data
+export function Books({ selected, select }: { selected: Book | null; select: (book: Book) => void }) {
   const listPosition = useRef(0)
   const list = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
