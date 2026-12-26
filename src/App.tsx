@@ -11,9 +11,9 @@ import { Books, type Book } from './Books'
 import portrait from './assets/portrait.webp'
 
 const sections = [
-  { title: 'Читаю', description: 'Книги и заметки', visible: true },
-  { title: 'Бегу', description: 'Дистанции и тренировки', visible: false },
-  { title: 'Думаю', description: 'Тексты и эссе', visible: false },
+  { title: 'Читаю', description: 'Книги и заметки' },
+  { title: 'Бегу', description: 'Дистанции и тренировки' },
+  { title: 'Думаю', description: 'Тексты и эссе' },
 ] as const
 
 type Page = typeof sections[number]['title'] | 'Кто я' | 'История канала'
@@ -56,10 +56,7 @@ function Header({ animate }: { animate: boolean }) {
     <>
       <header className="portrait">
         <img src={portrait} width="1080" height="1080" alt="Портрет автора" />
-        <div className="masthead">
-          <p>О жизни<br />после сорока</p>
-          <h1>40<span>+</span></h1>
-        </div>
+        <h1 className="masthead">Меня держат<br />простые<br />житейские вещи</h1>
       </header>
       <Statistics animate={animate} />
     </>
@@ -111,7 +108,7 @@ export function App({ about, history }: { about: string; history: string }) {
           ) : (
             <section className="placeholder">
               <h1>{page}</h1>
-              <p>Скоро</p>
+              <p>{sections.find(section => section.title === page)?.description}</p>
               {page === 'Думаю' && (
                 <ArticleLink href="https://t.me/dikorovno">Весь архив в Telegram <span>↗</span></ArticleLink>
               )}
@@ -121,9 +118,14 @@ export function App({ about, history }: { about: string; history: string }) {
       ) : (
         <>
           <Header animate={firstVisit} />
+          <div className="about-links">
+            {(['Кто я', 'История канала'] as const).map(title => (
+              <button key={title} onClick={() => navigate(title)}>{title}</button>
+            ))}
+          </div>
           <nav aria-label="Разделы">
             <small className="label">разделы</small>
-            {sections.filter(section => section.visible).map(section => (
+            {sections.map(section => (
               <button className="row" key={section.title} onClick={() => navigate(section.title)}>
                 <span>
                   <span className="title">{section.title}</span>
@@ -133,11 +135,6 @@ export function App({ about, history }: { about: string; history: string }) {
               </button>
             ))}
           </nav>
-          <footer className="about-links">
-            {(['Кто я', 'История канала'] as const).map(title => (
-              <button key={title} onClick={() => navigate(title)}>{title}</button>
-            ))}
-          </footer>
         </>
       )}
     </main>

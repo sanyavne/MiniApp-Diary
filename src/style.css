@@ -60,42 +60,29 @@ h1, p { margin: 0; }
 }
 .masthead {
   position: absolute;
-  top: 49%;
+  bottom: 10.5%;
   left: var(--side);
+  font-size: 7.3cqi;
+  line-height: 1.07;
+  letter-spacing: -.03em;
+  text-shadow: 0 1px 5px #000;
 }
-.masthead p {
-  font-size: 4.25cqi;
-  line-height: 1.08;
-  font-weight: 700;
-  letter-spacing: -.045em;
-}
-.masthead h1, .title, .placeholder h1, .book-title, .book-card h1 {
+.masthead, .about-links button, .title, .placeholder h1, .book-title, .book-card h1 {
   font-family: var(--display-font);
   font-weight: var(--display-weight);
   font-variant-numeric: lining-nums;
 }
-.masthead h1 {
-  display: flex;
-  align-items: center;
-  margin: 1cqi 0 0 -.015em;
-  color: var(--accent);
-  font-size: 32cqi;
-  line-height: .96;
-  letter-spacing: -.025em;
-}
-.masthead h1 span {
-  font: 700 .76em/1 var(--ui-font);
-  letter-spacing: normal;
-  padding-bottom: .06em;
-}
-.stats, .about-links, .row {
+.row {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 .stats {
   position: relative;
-  margin: -4cqi 0 8cqi;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+  margin: -4cqi 0 5cqi;
 }
 .stats strong {
   display: block;
@@ -121,18 +108,31 @@ h1, p { margin: 0; }
 .title {
   display: block;
   text-transform: uppercase;
-  font-size: 15cqi;
+  font-size: clamp(29px, 9.5cqi, 44px);
   letter-spacing: -.015em;
   line-height: 1.15;
 }
 .description { margin-top: 1.5cqi; }
-.row svg { transform: rotate(-45deg); }
-.about-links { padding-top: 2cqi; }
+.row svg { transform: rotate(-45deg); color: var(--accent); }
+.about-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  margin-bottom: 5cqi;
+}
 .about-links button {
-  min-height: 48px;
-  font-size: clamp(14px, 4.2cqi, 18px);
-  font-weight: 700;
-  letter-spacing: -.03em;
+  position: relative;
+  min-height: 54px;
+  font-size: clamp(15px, 5cqi, 21px);
+  text-align: center;
+  letter-spacing: -.02em;
+}
+.about-links button + button::before {
+  content: "";
+  position: absolute;
+  inset: 22% auto 22% 0;
+  width: 1px;
+  background: var(--line);
 }
 .placeholder h1 { font-size: 36px; }
 .placeholder p { color: var(--muted); margin: 16px 0; }
