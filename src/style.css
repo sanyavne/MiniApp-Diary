@@ -78,6 +78,8 @@ main { --side: clamp(18px, 5.5vw, 32px); }
 .portrait {
   position: relative;
   overflow: hidden;
+  /* Маска объединяет слои внутри блока. Смешиваем весь блок с фоном обложки. */
+  mix-blend-mode: lighten;
   mask-image: linear-gradient(90deg, transparent, black 10% 96%, transparent);
 }
 .portrait img {
@@ -88,7 +90,6 @@ main { --side: clamp(18px, 5.5vw, 32px); }
   transform: translate(-64%, -43.5%);
   width: auto;
   height: min(114.9%, 130cqi);
-  mix-blend-mode: lighten;
   mask-image: linear-gradient(transparent, black 6% 72%, #000c 76%, #0004 82%, transparent 87%),
     linear-gradient(90deg, transparent, black 13% 94%, transparent);
   mask-composite: intersect;
