@@ -99,7 +99,7 @@ header h1, .stats strong, .title, .submenu h1 {
 header h1 {
   font-size: clamp(36px, 10vw, 52px);
   line-height: 1.1;
-  color: var(--accent);
+  color: var(--display-orange);
 }
 .subtitle {
   margin-top: 6px;
@@ -110,10 +110,10 @@ header h1 {
   font-variant-ligatures: none;
 }
 small { font-size: 15px; }
-.stats, nav { display: grid; gap: 8px; }
+.stats, .about-links, nav { display: grid; gap: 8px; }
 .stats {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 8px 0 20px;
+  margin: 8px 0;
 }
 .stats div {
   padding: 12px 4px;
@@ -122,7 +122,7 @@ small { font-size: 15px; }
 }
 .stats strong {
   display: block;
-  color: var(--accent);
+  color: var(--display-orange);
   font-size: clamp(26px, 7vw, 32px);
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
@@ -143,38 +143,25 @@ small { font-size: 15px; }
   gap: 12px;
   padding: 12px 16px;
 }
-.icon {
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  width: 40px;
-  height: 40px;
-  flex: none;
-}
-.title { font-size: 22px; flex: 1; }
+.title { font-size: clamp(26px, 7vw, 32px); line-height: 1.15; flex: 1; }
 .description {
   display: block;
+  margin-top: 4px;
+  line-height: 1.3;
   font-size: clamp(15px, 4vw, 17px);
   font-weight: 400;
   letter-spacing: normal;
 }
-.row > svg { width: 19px; }
-.row > svg { color: var(--accent); }
-.row .icon { background: var(--tint); }
+.row > svg { color: var(--accent); flex: none; }
 .about-links {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  margin-top: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 20px;
 }
 .about-links button {
-  border: none;
-  background: transparent;
-  padding: 10px 0;
-  font-size: 16px;
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  min-height: 62px;
+  padding: 12px 4px;
+  font-size: clamp(18px, 5vw, 22px);
+  text-align: center;
 }
 .submenu h1 { margin: 8px 0 24px; font-size: 36px; }
 .submenu > :is(button, div, a) {
@@ -194,7 +181,7 @@ small { font-size: 15px; }
 .submenu :is(button, a) { color: var(--accent); }
 .submenu :is(button, a):hover { color: var(--foreground); }
 .submenu small { color: var(--muted); font-size: 16px; }
-.home .row:is(:active, :focus-visible) { border-color: var(--accent); }
+.home button.panel:is(:active, :focus-visible) { border-color: var(--accent); }
 .back {
   background: var(--clear);
   border: 1px solid var(--accent);
@@ -207,33 +194,27 @@ article svg { width: 42px; height: 42px; display: block; margin: 0 auto 12px; }
 article.panel p { margin-top: 12px; }
 @media (hover: hover) {
   .back:hover { border-color: var(--foreground); }
-  .home .row:hover { border-color: var(--accent); }
+  .home button.panel:hover { border-color: var(--accent); }
 }
 @media (max-width: 370px) {
   header { padding: 16px; }
-  .row { gap: 8px; padding: 12px 8px; }
-  .title { font-size: 21px; }
-  .icon { width: 36px; height: 36px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .row:active { --halo: 0 0 16px var(--glow); }
+  button.panel:active { --halo: 0 0 16px var(--glow); }
   @media (hover: hover) {
-    .row:hover { --halo: 0 0 16px var(--glow); }
+    button.panel:hover { --halo: 0 0 16px var(--glow); }
   }
-  body, .panel, .icon, small, p, .description, svg, button {
+  body, .panel, small, p, .description, svg, button {
     transition: color .28s, background-color .28s, border-color .25s, transform .12s;
   }
   main { animation: enter .24s ease-out; }
-  .row {
+  button.panel {
     transition: color .28s, background-color .28s, border-color .2s, box-shadow .2s, transform .12s;
-    animation: enter .26s ease-out backwards;
   }
+  .row { animation: enter .26s ease-out backwards; }
   .row:nth-of-type(2) { animation-delay: .045s; }
   .row:nth-of-type(3) { animation-delay: .09s; }
-  .row:nth-of-type(4) { animation-delay: .135s; }
-  .row:nth-of-type(5) { animation-delay: .18s; }
-  .row:nth-of-type(6) { animation-delay: .225s; }
   button:active { transform: scale(.975); transition-duration: .08s; }
   .subtitle span { animation: reveal 1ms step-end backwards; }
 }

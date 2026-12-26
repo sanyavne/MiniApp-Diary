@@ -4,7 +4,8 @@
   --cream: #f7edc9;
   --steel: #243547;
   --orange: #ff994d;
-  --deep-orange: #923600;
+  --deep-orange: #a53b00;
+  --display-orange: light-dark(#c34a00, var(--orange));
   --current: light-dark(#a11b28, #ff5954);
   --background: light-dark(var(--cream), var(--navy));
   --foreground: light-dark(var(--navy), var(--cream));

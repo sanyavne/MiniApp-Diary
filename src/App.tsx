@@ -11,9 +11,9 @@ import { Books, bookYears, type Book, type BookYear } from './Books'
 import portrait from './assets/avatar.png'
 
 const sections = [
-  { title: 'Читаю', icon: 'book', description: 'Книги и заметки', upcoming: ['Почему я читаю', 'Мой топ-10'] },
-  { title: 'Бегу', icon: 'run', description: 'Дистанции и тренировки', upcoming: ['Почему я бегаю', 'Километры по годам', 'Главные пробежки'] },
-  { title: 'Думаю', icon: 'thought', description: 'Тексты и эссе', upcoming: ['Избранное и эссе', 'Открыть наугад'] },
+  { title: 'Читаю', id: 'book', description: 'Книги и заметки', upcoming: ['Почему я читаю', 'Мой топ-10'] },
+  { title: 'Бегу', id: 'run', description: 'Дистанции и тренировки', upcoming: ['Почему я бегаю', 'Километры по годам', 'Главные пробежки'] },
+  { title: 'Думаю', id: 'thought', description: 'Тексты и эссе', upcoming: ['Избранное и эссе', 'Открыть наугад'] },
 ] as const
 
 type Page = typeof sections[number] | 'Кто я' | 'История канала' | 'Прочитано' | BookYear
@@ -133,10 +133,10 @@ export function App({ about, history }: { about: string; history: string }) {
               {page.upcoming.map(title => (
                 <div key={title}>{title}<small>Скоро</small></div>
               ))}
-              {page.icon === 'book' && (
+              {page.id === 'book' && (
                 <button onClick={() => navigate('Прочитано')}>Прочитано <Icon name="arrow" /></button>
               )}
-              {page.icon === 'thought' && (
+              {page.id === 'thought' && (
                 <ArticleLink href="https://t.me/dikorovno">Весь архив в Telegram <span>↗</span></ArticleLink>
               )}
             </section>
@@ -145,21 +145,19 @@ export function App({ about, history }: { about: string; history: string }) {
       ) : (
         <>
           <Header animate={firstVisit} />
+          <div className="about-links">
+            <button className="panel" onClick={() => navigate('Кто я')}>Кто я</button>
+            <button className="panel" onClick={() => navigate('История канала')}>История канала</button>
+          </div>
           <nav aria-label="Разделы">
             <small className="label">разделы</small>
-            {sections.map((section, i) => (
+            {sections.map(section => (
               <button className="panel row" key={section.title} onClick={() => navigate(section)}>
-                <span className="icon"><Icon name={section.icon} /></span>
                 <span className="title">{section.title}<span className="description">{section.description}</span></span>
-                <small>0{i + 1}</small>
                 <Icon name="arrow" />
               </button>
             ))}
           </nav>
-          <div className="about-links">
-            <button onClick={() => navigate('Кто я')}>Кто я</button>
-            <button onClick={() => navigate('История канала')}>История канала</button>
-          </div>
         </>
       )}
     </main>
