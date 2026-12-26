@@ -184,16 +184,17 @@ small { font-size: 15px; }
 .home button.panel:is(:active, :focus-visible) { border-color: var(--accent); }
 .back {
   background: var(--clear);
-  border: 1px solid var(--accent);
-  border-radius: 12px;
-  padding: 10px 16px;
+  border: none;
+  min-height: 48px;
+  padding: 8px 16px 8px 0;
+  font-size: 17px;
   margin-bottom: 20px;
 }
 article.panel { padding: 32px 16px; text-align: center; }
 article svg { width: 42px; height: 42px; display: block; margin: 0 auto 12px; }
 article.panel p { margin-top: 12px; }
 @media (hover: hover) {
-  .back:hover { border-color: var(--foreground); }
+  .back:hover { color: var(--accent); }
   .home button.panel:hover { border-color: var(--accent); }
 }
 @media (max-width: 370px) {

@@ -134,7 +134,9 @@ export function App({ about, history }: { about: string; history: string }) {
                 <div key={title}>{title}<small>Скоро</small></div>
               ))}
               {page.id === 'book' && (
-                <button onClick={() => navigate('Прочитано')}>Прочитано <Icon name="arrow" /></button>
+                <button onClick={() => navigate(bookYears.length === 1 ? bookYears[0] : 'Прочитано')}>
+                  Прочитано <Icon name="arrow" />
+                </button>
               )}
               {page.id === 'thought' && (
                 <ArticleLink href="https://t.me/dikorovno">Весь архив в Telegram <span>↗</span></ArticleLink>

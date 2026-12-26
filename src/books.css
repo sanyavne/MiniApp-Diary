@@ -1,10 +1,4 @@
 body:has(main :is(.books, .book-card))::after { content: none; }
-main:has(.books, .book-card) .back {
-  border: none;
-  padding: 8px 0;
-  color: var(--muted);
-  font-size: 17px;
-}
 .books h1 {
   display: flex;
   align-items: baseline;
@@ -14,6 +8,7 @@ main:has(.books, .book-card) .back {
   letter-spacing: normal;
 }
 .books h1 strong {
+  font-weight: 400;
   font-size: clamp(96px, 28vw, 136px);
   line-height: 1;
   letter-spacing: -.055em;
