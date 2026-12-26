@@ -44,7 +44,7 @@ function Statistics({ animate }: { animate: boolean }) {
   return (
     <div className="stats" role="group" aria-label="Статистика">
       {stats.map(({ label, value }) => (
-        <div className="panel" key={label}>
+        <div key={label}>
           <strong>{Math.floor(value * progress)}</strong>
           <small>{label}</small>
         </div>
@@ -148,8 +148,12 @@ export function App({ about, history }: { about: string; history: string }) {
         <>
           <Header animate={firstVisit} />
           <div className="about-links">
-            <button className="panel" onClick={() => navigate('Кто я')}>Кто я</button>
-            <button className="panel" onClick={() => navigate('История канала')}>История канала</button>
+            {(['Кто я', 'История канала'] as const).map(title => (
+              <button className="panel row" key={title} onClick={() => navigate(title)}>
+                <span className="title">{title}</span>
+                <Icon name="arrow" />
+              </button>
+            ))}
           </div>
           <nav aria-label="Разделы">
             <small className="label">разделы</small>
