@@ -110,15 +110,13 @@ header h1 {
   font-variant-ligatures: none;
 }
 small { font-size: 15px; }
-.stats, nav { display: grid; gap: 8px; }
+.stats, .about-links, nav { display: grid; gap: 8px; }
 .stats {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 16px 0 28px;
-  padding: 14px 0;
-  border-block: 1px solid var(--line);
-  background: linear-gradient(90deg, transparent, var(--background) 12% 88%, transparent);
+  margin: 8px 0 16px;
   text-align: center;
 }
+.stats .panel { padding: 12px 4px; }
 .stats strong {
   display: block;
   color: var(--display-orange);
@@ -153,19 +151,19 @@ small { font-size: 15px; }
 }
 .row > svg { color: var(--accent); flex: none; }
 .about-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-bottom: 20px;
 }
 .about-links .row {
-  flex: 1 0 auto;
-  max-width: 100%;
   min-height: 58px;
-  gap: 6px;
-  padding: 12px 14px;
+  padding: 12px 4px;
+  text-align: center;
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
-.about-links .title { font-size: clamp(20px, 5vw, 23px); }
+.about-links .title {
+  font-size: clamp(17px, 5.5vw, 23px);
+  white-space: nowrap;
+}
 .placeholder h1 { margin: 8px 0 24px; font-size: 36px; }
 .placeholder p { font-size: 19px; margin-bottom: 24px; }
 .placeholder a {
