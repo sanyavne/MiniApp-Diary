@@ -70,18 +70,16 @@ export function useAppTheme() {
     app?.colorScheme ?? (darkMode.matches ? 'dark' : 'light'))
 }
 
-export function useTelegram(onBack: Handler | null, scheme: 'light' | 'dark', readerTheme?: string) {
+export function useTelegram(onBack: Handler | null, readerTheme?: string) {
   useLayoutEffect(() => {
     if (!app) return
     const root = document.documentElement
-    root.dataset.theme = scheme
     if (!app.isVersionAtLeast('6.1')) return
-    const token = readerTheme ? '--reading-bg' : (scheme === 'dark' ? '--navy' : '--cream')
-    const color = getComputedStyle(root).getPropertyValue(token).trim()
+    const color = getComputedStyle(root).getPropertyValue('--background').trim()
     app.setBackgroundColor(color)
     app.setHeaderColor(app.isVersionAtLeast('6.9') ? color : 'bg_color')
     if (app.isVersionAtLeast('7.10')) app.setBottomBarColor(color)
-  }, [readerTheme, scheme])
+  }, [readerTheme])
 
   useLayoutEffect(() => { app?.ready() }, [])
 

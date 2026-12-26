@@ -1,14 +1,13 @@
-body:has(main :is(.books, .book-card))::after { content: none; }
 .books h1 {
   display: flex;
   align-items: baseline;
   gap: 14px;
-  font-size: clamp(20px, 5.6vw, 26px);
+  font-size: clamp(17px, 5vw, 23px);
   font-weight: 400;
   letter-spacing: normal;
 }
 .books h1 strong {
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(52px, 15vw, 72px);
   line-height: 1;
   letter-spacing: -.055em;
@@ -22,7 +21,7 @@ body:has(main :is(.books, .book-card))::after { content: none; }
   color: var(--accent);
 }
 .book-month h2::first-letter { text-transform: uppercase; }
-.book-month[data-current] h2, .book-dates span { color: var(--current); }
+.book-dates span { color: var(--accent); }
 .book-entry {
   display: block;
   width: 100%;
@@ -38,8 +37,9 @@ body:has(main :is(.books, .book-card))::after { content: none; }
 }
 .book-title {
   display: block;
-  font-size: clamp(30px, 8.4vw, 40px);
-  line-height: 1.1;
+  margin-top: 4px;
+  font-size: clamp(25px, 7.7vw, 40px);
+  line-height: 1.16;
   letter-spacing: -.02em;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -71,10 +71,10 @@ body:has(main :is(.books, .book-card))::after { content: none; }
   }
   .book-duration.waiting span { transform: scaleX(0); }
 }
-.book-card { font-size: 19px; }
+.book-card { font-size: 17px; }
 .book-card h1 {
   margin: 4px 0 20px;
-  font-size: clamp(34px, 9vw, 46px);
+  font-size: clamp(28px, 8.3vw, 46px);
   line-height: 1.1;
   letter-spacing: -.025em;
   overflow-wrap: anywhere;

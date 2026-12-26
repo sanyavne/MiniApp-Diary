@@ -8,17 +8,15 @@ import { useReaderSettings } from './readerSettings'
 import { tap, useAppTheme, useTelegram } from './telegram'
 import { Icon } from './Icon'
 import { Books, type Book } from './Books'
-import portrait from './assets/avatar.png'
+import portrait from './assets/portrait.webp'
 
 const sections = [
-  { title: 'Читаю', description: 'Книги и заметки' },
-  { title: 'Бегу', description: 'Дистанции и тренировки' },
-  { title: 'Думаю', description: 'Тексты и эссе' },
+  { title: 'Читаю', description: 'Книги и заметки', visible: true },
+  { title: 'Бегу', description: 'Дистанции и тренировки', visible: false },
+  { title: 'Думаю', description: 'Тексты и эссе', visible: false },
 ] as const
 
 type Page = typeof sections[number]['title'] | 'Кто я' | 'История канала'
-
-const subtitle = 'О жизни после сорока'
 
 function Statistics({ animate }: { animate: boolean }) {
   const [progress, setProgress] = useState(() =>
@@ -44,7 +42,7 @@ function Statistics({ animate }: { animate: boolean }) {
   return (
     <div className="stats" role="group" aria-label="Статистика">
       {stats.map(({ label, value }) => (
-        <div className="panel" key={label}>
+        <div key={label}>
           <strong>{Math.floor(value * progress)}</strong>
           <small>{label}</small>
         </div>
@@ -56,15 +54,11 @@ function Statistics({ animate }: { animate: boolean }) {
 function Header({ animate }: { animate: boolean }) {
   return (
     <>
-      <header className="panel">
-        <img src={portrait} width="96" height="96" alt="Портрет автора" />
-        <div>
-          <h1>40+</h1>
-          <p className="subtitle">
-            {animate ? [...subtitle].map((letter, i) => (
-              <span key={i} style={{ animationDelay: `${180 + i * 55}ms` }}>{letter}</span>
-            )) : subtitle}
-          </p>
+      <header className="portrait">
+        <img src={portrait} width="1080" height="1080" alt="Портрет автора" />
+        <div className="masthead">
+          <p>О жизни<br />после сорока</p>
+          <h1>40<span>+</span></h1>
         </div>
       </header>
       <Statistics animate={animate} />
@@ -91,7 +85,7 @@ export function App({ about, history }: { about: string; history: string }) {
   const { settings, change } = useReaderSettings()
   const theme = settings.theme ?? scheme
   const readerTheme = theme === 'paper' ? `paper-${scheme}` : theme
-  useTelegram(page ? goBack : null, scheme, reading ? readerTheme : undefined)
+  useTelegram(page ? goBack : null, reading ? readerTheme : undefined)
 
   return (
     <main key={page ?? 'home'} className={!page ? 'home' : undefined}
@@ -127,22 +121,23 @@ export function App({ about, history }: { about: string; history: string }) {
       ) : (
         <>
           <Header animate={firstVisit} />
-          <div className="about-links">
-            {(['Кто я', 'История канала'] as const).map(title => (
-              <button className="panel row" key={title} onClick={() => navigate(title)}>
-                <span className="title">{title}</span>
-              </button>
-            ))}
-          </div>
           <nav aria-label="Разделы">
             <small className="label">разделы</small>
-            {sections.map(section => (
-              <button className="panel row" key={section.title} onClick={() => navigate(section.title)}>
-                <span className="title">{section.title}<span className="description">{section.description}</span></span>
+            {sections.filter(section => section.visible).map(section => (
+              <button className="row" key={section.title} onClick={() => navigate(section.title)}>
+                <span>
+                  <span className="title">{section.title}</span>
+                  <span className="description">{section.description}</span>
+                </span>
                 <Icon name="arrow" />
               </button>
             ))}
           </nav>
+          <footer className="about-links">
+            {(['Кто я', 'История канала'] as const).map(title => (
+              <button key={title} onClick={() => navigate(title)}>{title}</button>
+            ))}
+          </footer>
         </>
       )}
     </main>
