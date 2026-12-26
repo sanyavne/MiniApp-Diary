@@ -7,7 +7,7 @@
   letter-spacing: normal;
 }
 .books h1 strong {
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(52px, 15vw, 72px);
   line-height: 1;
   letter-spacing: -.055em;
@@ -17,7 +17,7 @@
   margin: 0 0 8px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--line);
-  font-size: 20px;
+  font-weight: 400;
   color: var(--accent);
 }
 .book-month h2::first-letter { text-transform: uppercase; }
@@ -33,11 +33,11 @@
 .book-author, .book-card small, .book-dates {
   display: block;
   color: var(--muted);
-  font-size: 16px;
+  font-weight: 400;
 }
 .book-title {
   display: block;
-  margin-top: 4px;
+  margin-top: 7px;
   font-size: clamp(25px, 7.7vw, 40px);
   line-height: 1.16;
   letter-spacing: -.02em;
@@ -53,15 +53,15 @@
   align-items: center;
   gap: 10px;
   /* У всех линий одна шкала, справа оставляем место для подписи. */
-  width: calc(100% - 3.5em);
+  width: calc(100% - 5em);
   margin-top: 8px;
   color: var(--accent);
-  font-size: 15px;
+  font-size: 11px;
   white-space: nowrap;
 }
 .book-duration span {
   flex: none;
-  height: 3px;
+  height: 1px;
   background: currentColor;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -73,7 +73,7 @@
 }
 .book-card { font-size: 17px; }
 .book-card h1 {
-  margin: 4px 0 20px;
+  margin: 10px 0 24px;
   font-size: clamp(28px, 8.3vw, 46px);
   line-height: 1.1;
   letter-spacing: -.025em;
@@ -89,7 +89,8 @@
 .book-card > blockquote {
   margin: 28px 0;
   padding-left: 14px;
-  border-left: 2px solid var(--accent);
+  border-left: 1px solid var(--accent);
+  font-family: var(--display-font);
   font-size: 27px;
   line-height: 1.25;
   font-weight: 400;
@@ -97,7 +98,7 @@
 .book-card details blockquote {
   margin: 1em 0;
   padding-left: 12px;
-  border-left: 2px solid var(--accent);
+  border-left: 1px solid var(--accent);
 }
 .book-card h2 { font-size: 25px; margin: 32px 0 12px; }
 .book-card details.panel {

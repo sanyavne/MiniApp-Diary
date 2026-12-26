@@ -6,7 +6,6 @@ import author from '../content/history/images/my-avatar.jpg'
 import { useCallback, useEffect, useState } from 'react'
 import { useReaderSettings } from './readerSettings'
 import { tap, useAppTheme, useTelegram } from './telegram'
-import { Icon } from './Icon'
 import { Books, type Book } from './Books'
 import portrait from './assets/portrait.webp'
 
@@ -54,9 +53,11 @@ function Statistics({ animate }: { animate: boolean }) {
 function Header({ animate }: { animate: boolean }) {
   return (
     <>
-      <header className="portrait">
+      <header className="cover">
+        <h1>40+</h1>
+        <div className="issue"><span>Личный дневник</span><span>Год первый</span></div>
         <img src={portrait} width="1080" height="1080" alt="Портрет автора" />
-        <h1 className="masthead">Меня держат<br />простые<br />житейские вещи</h1>
+        <p>Меня держат простые житейские вещи</p>
       </header>
       <Statistics animate={animate} />
     </>
@@ -118,23 +119,19 @@ export function App({ about, history }: { about: string; history: string }) {
       ) : (
         <>
           <Header animate={firstVisit} />
-          <div className="about-links">
-            {(['Кто я', 'История канала'] as const).map(title => (
-              <button key={title} onClick={() => navigate(title)}>{title}</button>
-            ))}
-          </div>
-          <nav aria-label="Разделы">
-            <small className="label">разделы</small>
-            {sections.map(section => (
+          <nav aria-label="Содержание">
+            {sections.map((section, index) => (
               <button className="row" key={section.title} onClick={() => navigate(section.title)}>
-                <span>
-                  <span className="title">{section.title}</span>
-                  <span className="description">{section.description}</span>
-                </span>
-                <Icon name="arrow" />
+                <span aria-hidden="true">{['I', 'II', 'III'][index]}</span>
+                {section.title}
               </button>
             ))}
           </nav>
+          <footer className="about-links">
+            {(['Кто я', 'История канала'] as const).map(title => (
+              <button key={title} onClick={() => navigate(title)}>{title}</button>
+            ))}
+          </footer>
         </>
       )}
     </main>
