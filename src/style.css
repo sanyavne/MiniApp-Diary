@@ -43,7 +43,12 @@ h1, p { margin: 0; }
 main { --side: clamp(18px, 5.5vw, 32px); }
 .home {
   container-type: inline-size;
-  --top: 12px;
+  --space: clamp(20px, 5.5vw, 32px);
+  --inner: calc(var(--space) / 2);
+  --top: var(--inner);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
 }
 .cover, .stats { text-align: center; }
 .cover h1, .cover p, .stats strong, .row, .about-links button,
@@ -53,11 +58,11 @@ main { --side: clamp(18px, 5.5vw, 32px); }
   letter-spacing: -.035em;
 }
 .cover h1 {
-  font-size: clamp(50px, 15cqi, 68px);
+  font-size: clamp(44px, 13.5cqi, 60px);
+  letter-spacing: .045em;
   line-height: 1.15;
-  margin-bottom: 12px;
 }
-.issue, .stats small, .placeholder p, .book-author, .book-dates,
+.issue, .stats-year, .stats small, .placeholder p, .book-author, .book-dates,
 .book-card small, .book-month h2, .book-duration, .reading-time {
   font: 400 clamp(10px, 2.85vw, 12px)/1.45 var(--ui-font);
   text-transform: uppercase;
@@ -67,10 +72,12 @@ main { --side: clamp(18px, 5.5vw, 32px); }
 .issue {
   display: flex;
   justify-content: space-between;
-  padding: 9px 0;
+  padding: var(--inner) 0;
   border-block: 1px solid var(--line);
 }
 .cover {
+  display: grid;
+  gap: var(--inner);
   isolation: isolate;
   background: var(--background);
 }
@@ -78,17 +85,15 @@ main { --side: clamp(18px, 5.5vw, 32px); }
   mix-blend-mode: lighten;
   display: block;
   width: 100%;
-  height: 85cqi;
+  height: 130cqi;
   object-fit: cover;
-  object-position: center top;
-  transform: translateX(-15%);
-  mask-image: linear-gradient(transparent, black 8% 82%, transparent),
-    linear-gradient(90deg, transparent 15%, black 38% 94%, transparent);
+  object-position: right center;
+  mask-image: linear-gradient(transparent, black 6% 72%, #000c 80%, #0004 92%, transparent),
+    linear-gradient(90deg, transparent, black 13% 94%, transparent);
   mask-composite: intersect;
-  margin-top: 12px;
 }
 .cover p {
-  margin: 10px auto 0;
+  margin: 0 auto;
   max-width: 17em;
   font-size: clamp(24px, 8cqi, 40px);
   line-height: 1.16;
@@ -97,8 +102,9 @@ main { --side: clamp(18px, 5.5vw, 32px); }
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: clamp(26px, 8cqi, 44px) 0;
+  row-gap: var(--inner);
 }
+.stats-year { grid-column: 1 / -1; }
 .stats strong {
   display: block;
   font-size: clamp(34px, 11cqi, 52px);
@@ -106,43 +112,43 @@ main { --side: clamp(18px, 5.5vw, 32px); }
 }
 .stats small {
   display: block;
-  margin-top: 6px;
+  margin-top: var(--inner);
   font-size: clamp(10px, 3cqi, 12px);
   letter-spacing: .08em;
 }
 .row {
-  display: block;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 15% 1fr;
+  align-items: baseline;
+  text-align: left;
   width: 100%;
   border-top: 1px solid var(--line);
-  padding: 14px 0;
+  padding: var(--inner) 0;
   font-size: clamp(30px, 9.5cqi, 44px);
   line-height: 1.15;
 }
+.row span:first-child {
+  color: var(--numeral);
+  font-size: .6em;
+  letter-spacing: .025em;
+}
 .row:last-child { border-bottom: 1px solid var(--line); }
 .about-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: clamp(20px, 6cqi, 32px);
-  border-block: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+  gap: var(--inner);
 }
 .about-links button {
-  position: relative;
-  min-height: 56px;
+  padding-inline: var(--inner);
+  min-height: 48px;
   text-align: center;
   text-transform: uppercase;
   font-size: clamp(13px, 4.45cqi, 20px);
   letter-spacing: .005em;
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-decoration-color: var(--line);
   text-underline-offset: .32em;
-}
-.about-links button + button::before {
-  content: "";
-  position: absolute;
-  inset: 23% auto 23% 0;
-  width: 1px;
-  background: var(--line);
 }
 .placeholder { margin-block: 36px; }
 .placeholder h1 { font-size: clamp(40px, 10vw, 54px); }

@@ -40,6 +40,7 @@ function Statistics({ animate }: { animate: boolean }) {
 
   return (
     <div className="stats" role="group" aria-label="Статистика">
+      <span className="stats-year">2026 год</span>
       {stats.map(({ label, value }) => (
         <div key={label}>
           <strong>{Math.floor(value * progress)}</strong>
@@ -123,9 +124,10 @@ export function App({ about, history }: { about: string; history: string }) {
           </div>
           <Statistics animate={firstVisit} />
           <nav aria-label="Содержание">
-            {sections.map(section => (
+            {sections.map((section, index) => (
               <button className="row" key={section.title} onClick={() => navigate(section.title)}>
-                {section.title}
+                <span aria-hidden="true">{['I', 'II', 'III'][index]}</span>
+                <span>{section.title}</span>
               </button>
             ))}
           </nav>
