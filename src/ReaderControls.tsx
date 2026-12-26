@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { sizes, themes, type Preferences, type Theme } from './readerSettings'
+import { fonts, sizes, themes, type Preferences, type Theme } from './readerSettings'
 
 type Props = {
   settings: Preferences
@@ -54,7 +54,7 @@ export function ReaderControls({ settings, theme, change }: Props) {
             ))}
           </div>
           <div className="reader-options" role="group" aria-label="Шрифт">
-            {(['Inter', 'Literata'] as const).map(font => (
+            {fonts.map(font => (
               <button key={font} aria-pressed={settings.font === font}
                 onClick={() => change({ font })}>{font}</button>
             ))}

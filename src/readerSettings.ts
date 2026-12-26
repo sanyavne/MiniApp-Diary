@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { deviceStorage } from './telegram'
 
+export const fonts = ['Tenor Sans', 'Inter', 'Literata'] as const
 export const sizes = [15, 16, 17, 19, 21]
 export const themes = { dark: 'Тёмная', light: 'Светлая', paper: 'Бумага' }
 export type Theme = keyof typeof themes
-export type Preferences = { size: number; font: 'Inter' | 'Literata'; theme?: Theme }
+export type Preferences = { size: number; font: typeof fonts[number]; theme?: Theme }
 
 const key = 'diary_reader_v1'
-const defaults: Preferences = { size: 17, font: 'Inter' }
+const defaults: Preferences = { size: 17, font: 'Tenor Sans', theme: 'dark' }
 
 function parse(value?: string | null): Preferences {
   try {
-    const saved = JSON.parse(value || '{}')
+    if (!value) return defaults
+    const saved = JSON.parse(value)
     return {
       size: sizes.includes(saved.size) ? saved.size : defaults.size,
-      font: saved.font === 'Literata' ? 'Literata' : 'Inter',
+      font: fonts.find(font => font === saved.font) ?? defaults.font,
       theme: Object.hasOwn(themes, saved.theme) ? saved.theme : undefined,
     }
   } catch {

@@ -35,7 +35,7 @@
 :root:has([data-reader="paper-dark"]) { --reading-bg: #d9cba9; }
 
 .reading {
-  --reading-font: 'Inter', sans-serif;
+  --reading-font: var(--ui-font);
   --reading-line: 1.65;
   --reading-indent: 0;
   --reading-gap: .9em;
@@ -62,6 +62,8 @@
   hyphens: none;
   overflow-wrap: anywhere;
 }
+
+.reading[data-font="Inter"] { --reading-font: 'Inter', sans-serif; }
 
 .reading[data-font="Literata"] {
   --reading-font: 'Literata', Georgia, serif;
@@ -170,7 +172,7 @@ body:has(.reading)::after { content: none; }
 
 .reader-options:first-child { font-size: 19px; }
 .reader-options output { align-self: center; font-size: 15px; }
-.reader-options:last-of-type { font-size: 16px; }
+.reader-options:last-of-type { grid-template-columns: 1.4fr 1fr 1fr; }
 .reader-options button:disabled { opacity: .4; cursor: default; }
 .reader-options button[aria-pressed="true"] {
   color: var(--reading-bg);

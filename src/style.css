@@ -2,7 +2,7 @@
 @import '@fontsource/tenor-sans/400.css';
 
 :root {
-  --ui-font: Inter, sans-serif;
+  --ui-font: var(--display-font);
   --display-font: "Tenor Sans", sans-serif;
   font-synthesis: none;
 }
