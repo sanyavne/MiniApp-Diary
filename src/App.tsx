@@ -50,17 +50,14 @@ function Statistics({ animate }: { animate: boolean }) {
   )
 }
 
-function Header({ animate }: { animate: boolean }) {
+function Header() {
   return (
-    <>
-      <header className="cover">
-        <h1>40+</h1>
-        <div className="issue"><span>Личный дневник</span><span>Год первый</span></div>
-        <img src={portrait} width="1080" height="1080" alt="Портрет автора" />
-        <p>Меня держат простые житейские вещи</p>
-      </header>
-      <Statistics animate={animate} />
-    </>
+    <header className="cover">
+      <h1>40+</h1>
+      <div className="issue"><span>Личный дневник</span><span>Год первый</span></div>
+      <img src={portrait} width="1080" height="1080" alt="Портрет автора" />
+      <p>Меня держат простые житейские вещи</p>
+    </header>
   )
 }
 
@@ -118,20 +115,20 @@ export function App({ about, history }: { about: string; history: string }) {
         </>
       ) : (
         <>
-          <Header animate={firstVisit} />
+          <Header />
+          <div className="about-links">
+            {(['Кто я', 'История канала'] as const).map(title => (
+              <button key={title} onClick={() => navigate(title)}>{title}</button>
+            ))}
+          </div>
+          <Statistics animate={firstVisit} />
           <nav aria-label="Содержание">
-            {sections.map((section, index) => (
+            {sections.map(section => (
               <button className="row" key={section.title} onClick={() => navigate(section.title)}>
-                <span aria-hidden="true">{['I', 'II', 'III'][index]}</span>
                 {section.title}
               </button>
             ))}
           </nav>
-          <footer className="about-links">
-            {(['Кто я', 'История канала'] as const).map(title => (
-              <button key={title} onClick={() => navigate(title)}>{title}</button>
-            ))}
-          </footer>
         </>
       )}
     </main>

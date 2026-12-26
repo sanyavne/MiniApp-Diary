@@ -70,7 +70,12 @@ main { --side: clamp(18px, 5.5vw, 32px); }
   padding: 9px 0;
   border-block: 1px solid var(--line);
 }
+.cover {
+  isolation: isolate;
+  background: var(--background);
+}
 .cover img {
+  mix-blend-mode: lighten;
   display: block;
   width: 100%;
   height: 85cqi;
@@ -106,32 +111,38 @@ main { --side: clamp(18px, 5.5vw, 32px); }
   letter-spacing: .08em;
 }
 .row {
-  display: flex;
-  align-items: center;
+  display: block;
+  text-align: center;
   width: 100%;
   border-top: 1px solid var(--line);
   padding: 14px 0;
   font-size: clamp(30px, 9.5cqi, 44px);
   line-height: 1.15;
 }
-.row span {
-  width: 15%;
-  font-size: .58em;
-  letter-spacing: .03em;
-  color: var(--numeral);
-}
+.row:last-child { border-bottom: 1px solid var(--line); }
 .about-links {
-  display: flex;
-  justify-content: center;
-  gap: 7cqi;
-  border-top: 1px solid var(--line);
-  padding: 14px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(20px, 6cqi, 32px);
+  border-block: 1px solid var(--line);
 }
 .about-links button {
-  min-height: 48px;
+  position: relative;
+  min-height: 56px;
+  text-align: center;
   text-transform: uppercase;
-  font-size: clamp(15px, 4.65cqi, 20px);
-  letter-spacing: .04em;
+  font-size: clamp(13px, 4.45cqi, 20px);
+  letter-spacing: .005em;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: .32em;
+}
+.about-links button + button::before {
+  content: "";
+  position: absolute;
+  inset: 23% auto 23% 0;
+  width: 1px;
+  background: var(--line);
 }
 .placeholder { margin-block: 36px; }
 .placeholder h1 { font-size: clamp(40px, 10vw, 54px); }
