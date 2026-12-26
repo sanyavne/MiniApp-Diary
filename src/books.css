@@ -48,14 +48,14 @@
 @media (hover: hover) {
   .book-entry:hover .book-title { color: var(--accent); }
 }
-.book-duration {
+.books .book-duration {
   display: flex;
   align-items: center;
   gap: 10px;
   /* У всех линий одна шкала, справа оставляем место для подписи. */
   width: calc(100% - 5em);
   margin-top: 8px;
-  color: var(--accent);
+  color: var(--numeral);
   font-size: 11px;
   white-space: nowrap;
 }

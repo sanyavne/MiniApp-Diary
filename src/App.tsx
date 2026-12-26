@@ -9,15 +9,16 @@ import { tap, useAppTheme, useTelegram } from './telegram'
 import { Books, type Book } from './Books'
 import portrait from './assets/portrait.webp'
 
+const [running, reading, thinking] = stats
 const sections = [
-  { title: 'Читаю', description: 'Книги и заметки' },
-  { title: 'Бегу', description: 'Дистанции и тренировки' },
-  { title: 'Думаю', description: 'Тексты и эссе' },
+  { title: 'Читаю', value: reading.value, description: 'Книги и заметки' },
+  { title: 'Бегу', value: running.value, description: 'Дистанции и тренировки' },
+  { title: 'Думаю', value: thinking.value, description: 'Тексты и эссе' },
 ] as const
 
 type Page = typeof sections[number]['title'] | 'Кто я' | 'История канала'
 
-function Statistics({ animate }: { animate: boolean }) {
+function Statistics({ animate, navigate }: { animate: boolean; navigate: (page: Page) => void }) {
   const [progress, setProgress] = useState(() =>
     animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1)
 
@@ -39,25 +40,28 @@ function Statistics({ animate }: { animate: boolean }) {
   }, [animate])
 
   return (
-    <div className="stats" role="group" aria-label="Статистика">
-      <span className="stats-year">2026 год</span>
-      {stats.map(({ label, value }) => (
-        <div key={label}>
+    <nav className="stats" aria-label="Разделы">
+      {sections.map(({ title, value }) => (
+        <button key={title} onClick={() => navigate(title)}>
           <strong>{Math.floor(value * progress)}</strong>
-          <small>{label}</small>
-        </div>
+          <span>{title}
+            <svg aria-hidden="true" viewBox="0 0 20 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M1 8h17m-7-7 7 7-7 7" />
+            </svg>
+          </span>
+        </button>
       ))}
-    </div>
+    </nav>
   )
 }
 
 function Header() {
   return (
     <header className="cover">
-      <h1>40+</h1>
-      <div className="issue"><span>Личный дневник</span><span>Год первый</span></div>
-      <img src={portrait} width="1080" height="1080" alt="Портрет автора" />
-      <p>Меня держат простые житейские вещи</p>
+      <div className="portrait">
+        <img src={portrait} width="1080" height="1080" alt="Портрет автора" />
+      </div>
+      <h1>Меня держат простые житейские вещи</h1>
     </header>
   )
 }
@@ -89,7 +93,7 @@ export function App({ about, history }: { about: string; history: string }) {
       {page ? (
         <>
           <div className="section-tools">
-            <button className="back" onClick={goBack}>← {book ? 'К списку книг' : 'К разделам'}</button>
+            <button className="back" onClick={goBack}>← {book ? 'К списку книг' : 'На главную'}</button>
             {reading && <ReaderControls settings={settings} theme={theme} change={change} />}
           </div>
           {reading ? (
@@ -122,15 +126,7 @@ export function App({ about, history }: { about: string; history: string }) {
               <button key={title} onClick={() => navigate(title)}>{title}</button>
             ))}
           </div>
-          <Statistics animate={firstVisit} />
-          <nav aria-label="Содержание">
-            {sections.map((section, index) => (
-              <button className="row" key={section.title} onClick={() => navigate(section.title)}>
-                <span aria-hidden="true">{['I', 'II', 'III'][index]}</span>
-                <span>{section.title}</span>
-              </button>
-            ))}
-          </nav>
+          <Statistics animate={firstVisit} navigate={navigate} />
         </>
       )}
     </main>

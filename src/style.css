@@ -43,58 +43,56 @@ h1, p { margin: 0; }
 main { --side: clamp(18px, 5.5vw, 32px); }
 .home {
   container-type: inline-size;
-  --space: clamp(20px, 5.5vw, 32px);
-  --inner: calc(var(--space) / 2);
-  --top: var(--inner);
+  --inner: clamp(8px, 2.5vw, 16px);
+  --top: 0px;
+  box-sizing: border-box;
+  max-width: 38rem;
+  height: 100vh;
+  height: min(100dvh, var(--tg-viewport-stable-height, 100dvh));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: clamp(8px, 2dvh, 24px);
 }
-.cover, .stats { text-align: center; }
-.cover h1, .cover p, .stats strong, .row, .about-links button,
+.cover { text-align: center; }
+.cover h1, .stats strong, .about-links button,
 .placeholder h1, .books h1 strong, .book-title, .book-card :is(h1, h2), .reading h1 {
   font-family: var(--display-font);
   font-weight: 400;
   letter-spacing: -.035em;
 }
-.cover h1 {
-  font-size: clamp(44px, 13.5cqi, 60px);
-  letter-spacing: .045em;
-  line-height: 1.15;
-}
-.issue, .stats-year, .stats small, .placeholder p, .book-author, .book-dates,
+.placeholder p, .book-author, .book-dates,
 .book-card small, .book-month h2, .book-duration, .reading-time {
   font: 400 clamp(10px, 2.85vw, 12px)/1.45 var(--ui-font);
   text-transform: uppercase;
   letter-spacing: .12em;
   color: var(--muted);
 }
-.issue {
-  display: flex;
-  justify-content: space-between;
-  padding: var(--inner) 0;
-  border-block: 1px solid var(--line);
-}
 .cover {
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: var(--inner);
   isolation: isolate;
   background: var(--background);
 }
-.cover img {
+.portrait {
+  position: relative;
+  overflow: hidden;
+}
+.portrait img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* Центр лица смещён вправо, нижние 13% снимка уже прозрачны. */
+  transform: translate(-64%, -43.5%);
+  width: auto;
+  height: min(114.9%, 130cqi);
   mix-blend-mode: lighten;
-  display: block;
-  width: 100%;
-  height: 130cqi;
-  /* Снимаем только нижний отступ кадра, сохраняя масштаб портрета. */
-  margin-bottom: -17cqi;
-  object-fit: cover;
-  object-position: right center;
   mask-image: linear-gradient(transparent, black 6% 72%, #000c 76%, #0004 82%, transparent 87%),
     linear-gradient(90deg, transparent, black 13% 94%, transparent);
   mask-composite: intersect;
 }
-.cover p {
+.cover h1 {
   margin: 0 auto;
   max-width: 17em;
   font-size: clamp(24px, 8cqi, 40px);
@@ -104,39 +102,26 @@ main { --side: clamp(18px, 5.5vw, 32px); }
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: var(--inner);
-  row-gap: 5px;
 }
-.stats-year { grid-column: 1 / -1; }
+.stats button {
+  text-align: center;
+  padding-block: 8px;
+  font-size: clamp(17px, 5.6cqi, 25px);
+}
+.stats button + button { border-left: 1px solid var(--line); }
 .stats strong {
   display: block;
   font-size: clamp(34px, 11cqi, 52px);
   line-height: 1.1;
 }
-.stats small {
-  display: block;
-  margin-top: 4px;
-  font-size: clamp(10px, 3cqi, 12px);
-  letter-spacing: .08em;
+.stats span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .3em;
+  margin-top: 5px;
 }
-.row {
-  display: grid;
-  grid-template-columns: 15% 1fr;
-  align-items: baseline;
-  text-align: left;
-  width: 100%;
-  border-top: 1px solid var(--line);
-  padding: var(--inner) 0;
-  font-size: clamp(30px, 9.5cqi, 44px);
-  line-height: 1.15;
-}
-.row span:first-child {
-  color: var(--numeral);
-  font-family: Literata, Georgia, serif;
-  font-size: .6em;
-  letter-spacing: .025em;
-}
-.row:last-child { border-bottom: 1px solid var(--line); }
+.stats svg { width: .9em; color: var(--numeral); }
 .about-links {
   display: flex;
   justify-content: center;
@@ -163,7 +148,7 @@ button:active { opacity: .7; }
   .home button:hover, .back:hover { color: var(--muted); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  main:not([data-reader]) { animation: enter .24s ease-out; }
+  main:not([data-reader], .home) { animation: enter .24s ease-out; }
   button { transition: color .18s, opacity .12s; }
 }
 @keyframes enter { from { opacity: 0; transform: translateY(6px); } }
