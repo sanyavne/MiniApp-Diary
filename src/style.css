@@ -1,15 +1,10 @@
 @import './palette.css';
 @import '@fontsource/playfair-display/900.css';
-@import '@fontsource/yeseva-one/400.css';
 
 :root {
   --ui-font: Inter, sans-serif;
   --display-font: "Playfair Display", serif;
   --display-weight: 900;
-}
-:root[data-font="yeseva"] {
-  --display-font: "Yeseva One", serif;
-  --display-weight: 400;
 }
 
 body {
