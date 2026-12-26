@@ -86,9 +86,11 @@ main { --side: clamp(18px, 5.5vw, 32px); }
   display: block;
   width: 100%;
   height: 130cqi;
+  /* Снимаем только нижний отступ кадра, сохраняя масштаб портрета. */
+  margin-bottom: -17cqi;
   object-fit: cover;
   object-position: right center;
-  mask-image: linear-gradient(transparent, black 6% 72%, #000c 80%, #0004 92%, transparent),
+  mask-image: linear-gradient(transparent, black 6% 72%, #000c 76%, #0004 82%, transparent 87%),
     linear-gradient(90deg, transparent, black 13% 94%, transparent);
   mask-composite: intersect;
 }
@@ -102,7 +104,8 @@ main { --side: clamp(18px, 5.5vw, 32px); }
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  row-gap: var(--inner);
+  margin-top: var(--inner);
+  row-gap: 5px;
 }
 .stats-year { grid-column: 1 / -1; }
 .stats strong {
@@ -112,7 +115,7 @@ main { --side: clamp(18px, 5.5vw, 32px); }
 }
 .stats small {
   display: block;
-  margin-top: var(--inner);
+  margin-top: 4px;
   font-size: clamp(10px, 3cqi, 12px);
   letter-spacing: .08em;
 }
@@ -129,6 +132,7 @@ main { --side: clamp(18px, 5.5vw, 32px); }
 }
 .row span:first-child {
   color: var(--numeral);
+  font-family: Literata, Georgia, serif;
   font-size: .6em;
   letter-spacing: .025em;
 }
