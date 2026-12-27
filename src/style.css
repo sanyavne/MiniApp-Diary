@@ -120,7 +120,10 @@ main { --side: clamp(18px, 5.5vw, 32px); }
   mask-image: none;
 }
 .home[data-scheme="light"] .portrait img {
-  mask-image: none;
+  /* Дуга проходит ниже ворота и мягко сходит на нет к краям плеч. */
+  mask-image: radial-gradient(ellipse 105% 100% at 65% 0%,
+    black 85.5%, #000000ed 87%, #000000ab 89.5%, #00000054 92%,
+    #0000001a 95%, #00000005 97.5%, transparent 99.5%);
   top: auto;
   bottom: 0;
   height: 100%;
