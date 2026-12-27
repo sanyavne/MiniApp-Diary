@@ -109,25 +109,37 @@ main { --side: clamp(18px, 5.5vw, 32px); }
     linear-gradient(90deg, transparent, black 13% 94%, transparent);
   mask-composite: intersect;
 }
+:root:has(.home[data-scheme="light"]) {
+  overflow-x: clip;
+}
 .home[data-scheme="light"] {
   grid-template-rows: minmax(0, auto) auto auto;
   align-content: space-evenly;
 }
+.home[data-scheme="light"] .cover {
+  gap: clamp(18px, 2.8dvh, 26px);
+}
 .home[data-scheme="light"] .portrait {
   height: 116cqi;
   max-height: 100%;
+  overflow: visible;
   mix-blend-mode: normal;
   mask-image: none;
 }
 .home[data-scheme="light"] .portrait img {
-  /* Дуга проходит ниже ворота и мягко сходит на нет к краям плеч. */
-  mask-image: radial-gradient(ellipse 105% 100% at 65% 0%,
-    black 85.5%, #000000ed 87%, #000000ab 89.5%, #00000054 92%,
-    #0000001a 95%, #00000005 97.5%, transparent 99.5%);
+  mask-image: none;
   top: auto;
   bottom: 0;
   height: 100%;
   transform: translateX(-56%);
+}
+.home[data-scheme="light"] .portrait::after {
+  /* Линия перекрывает последний пиксель фото и продолжается до краёв экрана. */
+  content: "";
+  position: absolute;
+  inset: auto calc(50% - 50vw) 0;
+  height: 1px;
+  background: var(--foreground);
 }
 .cover h1 {
   margin: 0 auto;
