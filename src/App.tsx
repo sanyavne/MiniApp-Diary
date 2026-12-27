@@ -8,6 +8,7 @@ import { useReaderSettings } from './readerSettings'
 import { tap, useAppTheme, useTelegram } from './telegram'
 import { Books, type Book } from './Books'
 import portrait from './assets/portrait.webp'
+import lightPortrait from './assets/portrait-light.webp'
 
 const [running, reading, thinking] = stats
 const sections = [
@@ -55,11 +56,11 @@ function Statistics({ animate, navigate }: { animate: boolean; navigate: (page: 
   )
 }
 
-function Header() {
+function Header({ image }: { image: string }) {
   return (
     <header className="cover">
       <div className="portrait">
-        <img src={portrait} width="1080" height="1080" alt="Портрет автора" />
+        <img src={image} width="1080" height="1080" alt="Портрет автора" />
       </div>
       <h1>Меня держат простые житейские вещи</h1>
     </header>
@@ -85,10 +86,10 @@ export function App({ about, history }: { about: string; history: string }) {
   const { settings, change } = useReaderSettings()
   const theme = settings.theme ?? scheme
   const readerTheme = theme === 'paper' ? `paper-${scheme}` : theme
-  useTelegram(page ? goBack : null, reading ? readerTheme : undefined)
+  useTelegram(page ? goBack : null, reading ? `reader-${readerTheme}` : scheme)
 
   return (
-    <main key={page ?? 'home'} className={!page ? 'home' : undefined}
+    <main key={page ?? 'home'} className={!page ? 'home' : undefined} data-scheme={scheme}
       data-reader={reading ? readerTheme : undefined}>
       {page ? (
         <>
@@ -120,7 +121,7 @@ export function App({ about, history }: { about: string; history: string }) {
         </>
       ) : (
         <>
-          <Header />
+          <Header image={scheme === 'light' ? lightPortrait : portrait} />
           <div className="about-links">
             {(['Кто я', 'История канала'] as const).map(title => (
               <button key={title} onClick={() => navigate(title)}>{title}</button>

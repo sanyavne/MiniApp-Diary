@@ -8,7 +8,7 @@ export type Theme = keyof typeof themes
 export type Preferences = { size: number; font: typeof fonts[number]; theme?: Theme }
 
 const key = 'diary_reader_v1'
-const defaults: Preferences = { size: 17, font: 'Tenor Sans', theme: 'dark' }
+const defaults: Preferences = { size: 17, font: 'Tenor Sans' }
 
 function parse(value?: string | null): Preferences {
   try {

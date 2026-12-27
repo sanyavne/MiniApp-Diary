@@ -8,3 +8,12 @@
   --line: #f0ebdb40;
   --navy: #080e1a;
 }
+
+:root:has(main[data-scheme="light"]:not([data-reader])) {
+  color-scheme: light;
+  --background: #f1ecdf;
+  --foreground: #1b1917;
+  --muted: #605b52;
+  --numeral: #b02d24;
+  --line: #1b191740;
+}

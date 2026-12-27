@@ -94,6 +94,17 @@ main { --side: clamp(18px, 5.5vw, 32px); }
     linear-gradient(90deg, transparent, black 13% 94%, transparent);
   mask-composite: intersect;
 }
+.home[data-scheme="light"] .portrait {
+  mix-blend-mode: normal;
+  mask-image: none;
+}
+.home[data-scheme="light"] .portrait img {
+  mask-image: none;
+  top: auto;
+  bottom: 0;
+  height: min(100%, 116cqi);
+  transform: translateX(-56%);
+}
 .cover h1 {
   margin: 0 auto;
   max-width: 17em;

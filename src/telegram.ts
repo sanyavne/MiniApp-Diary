@@ -70,7 +70,7 @@ export function useAppTheme() {
     app?.colorScheme ?? (darkMode.matches ? 'dark' : 'light'))
 }
 
-export function useTelegram(onBack: Handler | null, readerTheme?: string) {
+export function useTelegram(onBack: Handler | null, screenTheme: string) {
   useLayoutEffect(() => {
     if (!app) return
     const root = document.documentElement
@@ -79,7 +79,7 @@ export function useTelegram(onBack: Handler | null, readerTheme?: string) {
     app.setBackgroundColor(color)
     app.setHeaderColor(app.isVersionAtLeast('6.9') ? color : 'bg_color')
     if (app.isVersionAtLeast('7.10')) app.setBottomBarColor(color)
-  }, [readerTheme])
+  }, [screenTheme])
 
   useLayoutEffect(() => { app?.ready() }, [])
 
