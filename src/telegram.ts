@@ -17,6 +17,8 @@ interface WebApp {
   openTelegramLink(url: string): void
   openLink(url: string): void
   ready(): void
+  isFullscreen?: boolean
+  requestFullscreen?(): void
   isVersionAtLeast(version: string): boolean
   onEvent(event: 'themeChanged', handler: Handler): void
   offEvent(event: 'themeChanged', handler: Handler): void
@@ -81,7 +83,15 @@ export function useTelegram(onBack: Handler | null, screenTheme: string) {
     if (app.isVersionAtLeast('7.10')) app.setBottomBarColor(color)
   }, [screenTheme])
 
-  useLayoutEffect(() => { app?.ready() }, [])
+  useLayoutEffect(() => {
+    if (!app) return
+    app.ready()
+    // У Telegram нет отдельного признака телефона. Исключаем планшеты и ПК.
+    const phone = /iPhone|Android.*Mobile/i.test(navigator.userAgent)
+    if (phone && app.isVersionAtLeast('8.0') && !app.isFullscreen) {
+      app.requestFullscreen?.()
+    }
+  }, [])
 
   useLayoutEffect(() => {
     if (!app?.isVersionAtLeast('6.1')) return

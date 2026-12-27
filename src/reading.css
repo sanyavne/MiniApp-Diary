@@ -151,7 +151,7 @@ body:has(.reading)::after { content: none; }
   right: 0;
   box-sizing: border-box;
   width: min(100%, 310px);
-  max-height: calc(100dvh - 100px);
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 100px);
   overflow: auto;
   padding: 12px 12px 4px;
   background: var(--reading-bg);
@@ -196,7 +196,7 @@ body:has(.reading)::after { content: none; }
   position: fixed;
   z-index: 2;
   inset-inline: 0;
-  top: calc(max(env(safe-area-inset-top, 0px), var(--tg-safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px));
+  top: var(--safe-top);
   height: 3px;
   background: var(--reading-accent);
   transform-origin: left;
