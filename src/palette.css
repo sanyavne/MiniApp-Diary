@@ -6,14 +6,27 @@
   --accent: var(--muted);
   --numeral: #ed5146;
   --line: #f0ebdb40;
-  --navy: #080e1a;
+  --control-line: #807e77;
 }
 
-:root:has(main[data-scheme="light"]:not([data-reader])) {
+/* В статьях выбор в «Аа» имеет приоритет над темой приложения. */
+:root:has(main[data-scheme="light"]:not([data-reader]), main[data-reader="light"]) {
   color-scheme: light;
   --background: #f1ecdf;
   --foreground: #1b1917;
   --muted: #605b52;
   --numeral: #b02d24;
   --line: #1b191740;
+  --control-line: #827c70;
 }
+
+:root:has(main[data-reader^="paper-"]) {
+  color-scheme: light;
+  --background: #f7edc9;
+  --foreground: #1b1917;
+  --muted: #514d42;
+  --line: #1b191740;
+  --control-line: #706854;
+}
+
+:root:has(main[data-reader="paper-dark"]) { --background: #d9cba9; }

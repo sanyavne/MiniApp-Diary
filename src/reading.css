@@ -5,35 +5,6 @@
 @import '@fontsource/literata/400-italic.css';
 @import '@fontsource/literata/700.css';
 
-:root:has([data-reader]) {
-  --reading-bg: #f8f9fb;
-  --reading-ink: #202630;
-  --caption-color: #60656c;
-  --reading-accent: #444951;
-  --background: var(--reading-bg);
-  --foreground: var(--reading-ink);
-  --accent: var(--reading-accent);
-  --line: color-mix(in srgb, var(--reading-ink) 22%, transparent);
-  color-scheme: light;
-}
-
-:root:has([data-reader="dark"]) {
-  --reading-bg: #12171f;
-  --reading-ink: #bbc2cb;
-  --caption-color: #9da5ae;
-  --reading-accent: #d3d5d8;
-  color-scheme: dark;
-}
-
-:root:has([data-reader^="paper-"]) {
-  --reading-bg: #f7edc9;
-  --reading-ink: var(--navy);
-  --caption-color: #55544f;
-  --reading-accent: #4a4234;
-}
-
-:root:has([data-reader="paper-dark"]) { --reading-bg: #d9cba9; }
-
 .reading {
   --reading-font: var(--ui-font);
   --reading-line: 1.65;
@@ -52,7 +23,7 @@
   margin: 0 auto;
   max-width: var(--reading-width);
   padding: 0;
-  color: var(--reading-ink);
+  color: var(--foreground);
   font-family: var(--reading-font);
   font-weight: 400;
   line-height: var(--reading-line);
@@ -83,8 +54,6 @@
   .reading[data-font] { --reading-align: left; }
 }
 
-body:has(.reading)::after { content: none; }
-
 .reading :is(h1, h2, h3, h4, h5, h6) {
   font-size: var(--reading-heading-size);
   line-height: var(--reading-heading-line);
@@ -109,7 +78,7 @@ body:has(.reading)::after { content: none; }
 .reading p + p { margin-top: var(--reading-gap); }
 
 .reading blockquote {
-  border-inline-start: 2px solid var(--reading-accent);
+  border-inline-start: 2px solid var(--accent);
   margin: var(--reading-quote-space) 0;
   padding-inline-start: var(--reading-quote-space);
   font-style: italic;
@@ -118,7 +87,7 @@ body:has(.reading)::after { content: none; }
 
 .reading :is(blockquote, li) p { text-indent: 0; }
 .reading :is(ul, ol) { padding-inline-start: 1.5em; }
-.reading li::marker, .reading a { color: var(--reading-accent); }
+.reading li::marker, .reading a { color: var(--accent); }
 .reading a { text-underline-offset: .2em; }
 
 .section-tools {
@@ -132,7 +101,7 @@ body:has(.reading)::after { content: none; }
 .reader-controls button {
   text-align: center;
   background: transparent;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: 10px;
   min-height: 40px;
   padding: 4px;
@@ -154,8 +123,8 @@ body:has(.reading)::after { content: none; }
   max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 100px);
   overflow: auto;
   padding: 12px 12px 4px;
-  background: var(--reading-bg);
-  border: 1px solid var(--line);
+  background: var(--background);
+  border: 1px solid var(--control-line);
   border-radius: 16px;
   box-shadow: 0 6px 24px #0002;
   font: 400 16px/1.35 var(--ui-font);
@@ -175,8 +144,8 @@ body:has(.reading)::after { content: none; }
 .reader-options:last-of-type { grid-template-columns: 1.4fr 1fr 1fr; }
 .reader-options button:disabled { opacity: .4; cursor: default; }
 .reader-options button[aria-pressed="true"] {
-  color: var(--reading-bg);
-  background: var(--reading-ink);
+  color: var(--background);
+  background: var(--foreground);
 }
 
 .reader-controls .reader-auto {
@@ -189,7 +158,7 @@ body:has(.reading)::after { content: none; }
   margin: 6px 0 24px;
   font: 400 15px/1.5 var(--ui-font);
   text-align: center;
-  color: var(--reading-accent);
+  color: var(--muted);
 }
 
 .reading-progress {
@@ -198,7 +167,7 @@ body:has(.reading)::after { content: none; }
   inset-inline: 0;
   top: var(--safe-top);
   height: 3px;
-  background: var(--reading-accent);
+  background: var(--accent);
   transform-origin: left;
   transform: scaleX(var(--progress, 0));
   pointer-events: none;
@@ -219,7 +188,7 @@ body:has(.reading)::after { content: none; }
 
 .reading figcaption {
   margin-top: .5em;
-  color: var(--caption-color);
+  color: var(--muted);
   font-size: .88em;
   line-height: 1.45;
   white-space: pre-line;
