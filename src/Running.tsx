@@ -8,8 +8,6 @@ const stages = [
   { km: '42,2', year: 2029, status: 'future' },
 ] as const
 
-const labels = { done: 'Пройдено', current: 'Сейчас', future: 'Впереди' }
-
 export function Running({ distance, onRead }: { distance: string; onRead: () => void }) {
   useLayoutEffect(() => { window.scrollTo(0, 0) }, [])
 
@@ -23,9 +21,10 @@ export function Running({ distance, onRead }: { distance: string; onRead: () => 
         {stages.map(({ km, year, status }) => (
           <li key={year} data-status={status} aria-current={status === 'current' ? 'step' : undefined}>
             <span>{km} км</span>
-            <span className="run-marker" aria-hidden="true" />
+            <span className="run-marker" aria-hidden="true">
+              {status === 'done' && <span className="run-dot" />}
+            </span>
             {year}
-            <small>{labels[status]}</small>
           </li>
         ))}
       </ol>
