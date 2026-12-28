@@ -17,7 +17,7 @@
   display: block;
   margin-bottom: 5px;
   color: var(--foreground);
-  font-size: clamp(66px, 20vw, 98px);
+  font-size: clamp(44px, 13.33vw, 65px);
   line-height: 1;
   letter-spacing: -.065em;
 }
@@ -106,7 +106,7 @@
   main:has(.running) { --top: 4px; }
   main:has(.running) .back { margin-bottom: 6px; }
   .running { --space: clamp(12px, 2.4dvh, 18px); }
-  .run-total span { font-size: clamp(54px, 9.5dvh, 70px); }
+  .run-total span { font-size: clamp(36px, 6.33dvh, 47px); }
   .run-stages { margin-block: 13px; }
   .run-read { padding-block: 10px; }
 }

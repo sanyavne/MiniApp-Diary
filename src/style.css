@@ -163,7 +163,12 @@ main { --side: clamp(18px, 5.5vw, 32px); }
   font-size: clamp(28px, 11cqi, 52px);
   line-height: 1.1;
 }
-.stats strong small { font-size: .65em; vertical-align: .17em; }
+.stats strong small, .run-total small {
+  font-size: .45em;
+  line-height: 0;
+  vertical-align: .83em;
+  margin-left: .14em;
+}
 .stats span {
   display: flex;
   justify-content: center;

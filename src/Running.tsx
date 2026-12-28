@@ -8,13 +8,21 @@ const stages = [
   { km: '42,2', year: 2029, status: 'future' },
 ] as const
 
-export function Running({ distance, onRead }: { distance: string; onRead: () => void }) {
+type RunningProps = {
+  distance: { value: number; suffix?: string }
+  onRead: () => void
+}
+
+export function Running({ distance, onRead }: RunningProps) {
   useLayoutEffect(() => { window.scrollTo(0, 0) }, [])
 
   return (
     <section className="running">
       <h1>Бегу</h1>
-      <p className="run-total"><span>{distance}</span>километров с марта 2026</p>
+      <p className="run-total">
+        <span>{distance.value}{distance.suffix && <small>{distance.suffix}</small>}</span>
+        километров с марта 2026
+      </p>
       <blockquote>Для здоровья я мог бы бегать гораздо меньше. Но мне хочется бегать быстро</blockquote>
       <h2>Мой первый марафон</h2>
       <ol className="run-stages">

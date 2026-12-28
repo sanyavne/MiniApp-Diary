@@ -113,7 +113,7 @@ export function App({ about, history, whyRun }: { about: string; history: string
           ) : page === 'Читаю' ? (
             <Books selected={book} select={next => { tap(); setBook(next) }} />
           ) : page === 'Бегу' ? (
-            <Running distance={`${running.value}${running.suffix ?? ''}`} onRead={() => navigate('Зачем я бегаю')} />
+            <Running distance={running} onRead={() => navigate('Зачем я бегаю')} />
           ) : (
             <section className="placeholder">
               <h1>{page}</h1>
