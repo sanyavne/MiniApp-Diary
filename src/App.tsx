@@ -7,17 +7,18 @@ import { useCallback, useEffect, useState } from 'react'
 import { useReaderSettings } from './readerSettings'
 import { tap, useAppTheme, useTelegram } from './telegram'
 import { Books, type Book } from './Books'
+import { Running } from './Running'
 import portrait from './assets/portrait.webp'
 import lightPortrait from './assets/portrait-light.webp'
 
-const [running, reading, thinking] = stats
+const [running, books, thinking] = stats
 const sections = [
-  { title: 'Читаю', value: reading.value, description: 'Книги и заметки' },
-  { title: 'Бегу', value: running.value, description: 'Дистанции и тренировки' },
-  { title: 'Думаю', value: thinking.value, description: 'Тексты и эссе' },
+  { title: 'Читаю', stat: books },
+  { title: 'Бегу', stat: running },
+  { title: 'Думаю', stat: thinking },
 ] as const
 
-type Page = typeof sections[number]['title'] | 'Кто я' | 'История канала'
+type Page = typeof sections[number]['title'] | 'Кто я' | 'История канала' | 'Зачем я бегаю'
 
 function Statistics({ animate, navigate }: { animate: boolean; navigate: (page: Page) => void }) {
   const [progress, setProgress] = useState(() =>
@@ -42,9 +43,9 @@ function Statistics({ animate, navigate }: { animate: boolean; navigate: (page: 
 
   return (
     <nav className="stats" aria-label="Разделы">
-      {sections.map(({ title, value }) => (
+      {sections.map(({ title, stat }) => (
         <button key={title} onClick={() => navigate(title)}>
-          <strong>{Math.floor(value * progress)}</strong>
+          <strong>{Math.floor(stat.value * progress)}{stat.suffix && <small>{stat.suffix}</small>}</strong>
           <span>{title}
             <svg aria-hidden="true" viewBox="0 0 20 16" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M1 8h17m-7-7 7 7-7 7" />
@@ -67,7 +68,7 @@ function Header({ image }: { image: string }) {
   )
 }
 
-export function App({ about, history }: { about: string; history: string }) {
+export function App({ about, history, whyRun }: { about: string; history: string; whyRun: string }) {
   const [page, setPage] = useState<Page | null>(null)
   const [firstVisit, setFirstVisit] = useState(true)
   const [book, setBook] = useState<Book | null>(null)
@@ -79,9 +80,11 @@ export function App({ about, history }: { about: string; history: string }) {
   const goBack = useCallback(() => {
     tap()
     if (book) setBook(null)
-    else setPage(null)
+    else setPage(current => current === 'Зачем я бегаю' ? 'Бегу' : null)
   }, [book])
-  const reading = page === 'Кто я' || page === 'История канала'
+  const articles = { 'Кто я': about, 'История канала': history, 'Зачем я бегаю': whyRun }
+  const reading = page === 'Кто я' || page === 'История канала' || page === 'Зачем я бегаю'
+  const backLabel = book ? 'К списку книг' : page === 'Зачем я бегаю' ? 'К разделу «Бегу»' : 'На главную'
   const scheme = useAppTheme()
   const { settings, change } = useReaderSettings()
   const theme = settings.theme ?? scheme
@@ -94,11 +97,11 @@ export function App({ about, history }: { about: string; history: string }) {
       {page ? (
         <>
           <div className="section-tools">
-            <button className="back" onClick={goBack}>← {book ? 'К списку книг' : 'На главную'}</button>
+            <button className="back" onClick={goBack}>← {backLabel}</button>
             {reading && <ReaderControls settings={settings} theme={theme} change={change} />}
           </div>
           {reading ? (
-            <ReadingPage title={page} text={page === 'Кто я' ? about : history} settings={settings}
+            <ReadingPage title={page} text={articles[page]} settings={settings}
               illustration={page === 'История канала' ? {
                 captionStart: 'Идею для аватарки',
                 images: [
@@ -109,13 +112,13 @@ export function App({ about, history }: { about: string; history: string }) {
             />
           ) : page === 'Читаю' ? (
             <Books selected={book} select={next => { tap(); setBook(next) }} />
+          ) : page === 'Бегу' ? (
+            <Running distance={`${running.value}${running.suffix ?? ''}`} onRead={() => navigate('Зачем я бегаю')} />
           ) : (
             <section className="placeholder">
               <h1>{page}</h1>
-              <p>{sections.find(section => section.title === page)?.description}</p>
-              {page === 'Думаю' && (
-                <ArticleLink href="https://t.me/dikorovno">Весь архив в Telegram <span>↗</span></ArticleLink>
-              )}
+              <p>Тексты и эссе</p>
+              <ArticleLink href="https://t.me/dikorovno">Весь архив в Telegram <span>↗</span></ArticleLink>
             </section>
           )}
         </>
